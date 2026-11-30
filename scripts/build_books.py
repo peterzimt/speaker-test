@@ -64,7 +64,11 @@ def book_card(b, store, coll):
              else f'<div class="cover"><span>{E(coll)}<br><i style="color:var(--terra)">{E(b["t"])}</i></span></div>')
     return f'<div class="book">{cover}<div class="t">{E(b["t"])}</div><div class="m">amazon.{st}</div><div class="links">{links}</div></div>'
 def collection(c):
-    extras = ''.join(f'<div class="card"><span class="num">{E(EXTRA[x][0])}</span><h3 style="font-size:24px">{E(EXTRA[x][1])} <span class="badge soon">soon</span></h3><p>{E(EXTRA[x][2])}</p></div>' for x in c.get('extras', []) if x in EXTRA)
+    def extra(x):
+        if x == 'audio' and c.get('audio_page'):
+            return f'<a class="card" href="{c["audio_page"]}" style="text-decoration:none;border-color:var(--terra)"><span class="num">{E(EXTRA[x][0])}</span><h3 style="font-size:24px">{E(EXTRA[x][1])} <span class="badge soon">listen now →</span></h3><p>{E(EXTRA[x][2])}</p></a>'
+        return f'<div class="card"><span class="num">{E(EXTRA[x][0])}</span><h3 style="font-size:24px">{E(EXTRA[x][1])} <span class="badge soon">soon</span></h3><p>{E(EXTRA[x][2])}</p></div>'
+    extras = ''.join(extra(x) for x in c.get('extras', []) if x in EXTRA)
     site = f' · <a href="{c["site"]}" rel="noopener" style="color:var(--terra)">{E(c["site"].split("//")[1].replace("www.", ""))}</a>' if c.get('site') else ''
     native = f' <span class="muted" style="font-style:italic;font-size:.6em">{E(c["native"])}</span>' if c.get('native') else ''
     return (f'<div class="coll"><div class="coll-head"><div><p class="lang">{E(c["lang"])}{site}</p><h2 style="font-size:clamp(32px,4vw,48px);margin-bottom:10px">{E(c["name"])}{native}</h2>'
