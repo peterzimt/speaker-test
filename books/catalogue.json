@@ -64,7 +64,9 @@
    "lang": "One edition per airport, in the local language",
    "store": "",
    "blurb": "How to tell an A320 from a 737 at a glance: engines, wings, tail and nose, then the airlines and the best spotting places of each airport.",
-   "extras": [],
+   "extras": [
+    "game"
+   ],
    "books": [
     {
      "t": "Madrid-Barajas (Spanish)",
@@ -175,7 +177,8 @@
      },
      "cover": "B0HPZG6V6T.jpg"
     }
-   ]
+   ],
+   "game_page": "/books/aviation/game/en/"
   },
   {
    "name": "Alfa, Bravo, Décollage !",

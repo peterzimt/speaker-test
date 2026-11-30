@@ -54,6 +54,7 @@ SECTIONS = {
 EXTRA = {
   'audio': ('Listen', '3 free audio lessons', 'Each character with their own voice. Listen, pause, repeat.'),
   'sample': ('Read', 'The first 3 lessons (PDF)', 'Download them and try the method before you buy.'),
+  'game': ('Play', 'Which airliner is it?', 'A free photo quiz in 8 languages. Readers unlock every level and the deduction game.'),
 }
 def amazon(store, asin): return f'https://www.amazon.{store}/dp/{asin}'
 def book_card(b, store, coll):
@@ -65,6 +66,8 @@ def book_card(b, store, coll):
     return f'<div class="book">{cover}<div class="t">{E(b["t"])}</div><div class="m">amazon.{st}</div><div class="links">{links}</div></div>'
 def collection(c):
     def extra(x):
+        if x == 'game' and c.get('game_page'):
+            return f'<a class="card" href="{c["game_page"]}" style="text-decoration:none;border-color:var(--terra)"><span class="num">{E(EXTRA[x][0])}</span><h3 style="font-size:24px">{E(EXTRA[x][1])} <span class="badge soon">play now →</span></h3><p>{E(EXTRA[x][2])}</p></a>'
         if x == 'audio' and c.get('audio_page'):
             return f'<a class="card" href="{c["audio_page"]}" style="text-decoration:none;border-color:var(--terra)"><span class="num">{E(EXTRA[x][0])}</span><h3 style="font-size:24px">{E(EXTRA[x][1])} <span class="badge soon">listen now →</span></h3><p>{E(EXTRA[x][2])}</p></a>'
         return f'<div class="card"><span class="num">{E(EXTRA[x][0])}</span><h3 style="font-size:24px">{E(EXTRA[x][1])} <span class="badge soon">soon</span></h3><p>{E(EXTRA[x][2])}</p></div>'

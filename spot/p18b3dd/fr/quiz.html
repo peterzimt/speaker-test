@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=4, user-scalable=yes">
+<title>Aircraft Quiz — Aristotl.es</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { background: #0B1628; color: #F8FAFC; font-family: -apple-system, system-ui, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  #app { max-width: 880px; margin: 0 auto; padding: 16px 12px 80px; }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  h1 { font-size: 18px; font-weight: 800; flex: 1; }
+  .badge { background: #E3B23C22; color: #E3B23C; border-radius: 12px; padding: 4px 10px; font-size: 11px; font-weight: 800; letter-spacing: 0.4px; }
+
+  /* Intro */
+  .intro h2 { font-size: 26px; font-weight: 900; margin-bottom: 6px; text-align: center; }
+  .intro p { color: #94A3B8; font-size: 14px; line-height: 1.55; text-align: center; margin: 0 auto 18px; max-width: 560px; }
+  .levelGrid { display: grid; gap: 10px; margin: 16px 0; }
+  @media (min-width: 600px) { .levelGrid { grid-template-columns: repeat(3, 1fr); } }
+  .levelCard { background: #152e56; border: 2px solid transparent; border-radius: 12px; padding: 14px; cursor: pointer; }
+  .levelCard.active { border-color: #3B82F6; background: #1B4F9E33; }
+  .levelCard h3 { font-size: 17px; font-weight: 800; margin-bottom: 3px; }
+  .levelCard .desc { color: #94A3B8; font-size: 12px; line-height: 1.45; }
+  .modeRow { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 12px 0 18px; }
+  .modePill { background: #ffffff14; border: 1px solid transparent; color: #94A3B8; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .modePill.active { background: #3B82F622; border-color: #3B82F6; color: #fff; }
+  .sectionLabel { color: #94A3B8; font-size: 10px; font-weight: 800; letter-spacing: 1px; text-align: center; margin-bottom: 6px; }
+  button.primary { background: #3B82F6; color: white; border: none; border-radius: 12px; padding: 14px 26px; font-weight: 800; font-size: 15px; cursor: pointer; display: block; margin: 16px auto 0; min-width: 220px; }
+
+  /* Game */
+  .game .topbar { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .pill { background: #ffffff14; border-radius: 10px; padding: 5px 10px; font-size: 12px; font-weight: 700; }
+  .pill .lbl { color: #94A3B8; font-size: 9px; letter-spacing: 0.4px; display: block; }
+  .pill .v { color: #fff; font-size: 15px; font-weight: 900; line-height: 1; }
+  .scorePill { background: #E3B23C22; color: #E3B23C; margin-left: auto; }
+  .closeBtn { background: #ffffff14; border: 0; color: #fff; width: 34px; height: 34px; border-radius: 17px; cursor: pointer; }
+  .subQ { color: #94A3B8; font-size: 11px; margin-left: 6px; }
+
+  .photoWrap { background: #060d1c; border-radius: 14px; overflow: hidden; aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; position: relative; margin-bottom: 12px; }
+  .photoWrap img { width: 100%; height: 100%; object-fit: cover; }
+  .photoWrap .loading { color: #94A3B8; font-size: 13px; padding: 12px; text-align: center; }
+  .photoWrap .attribution { position: absolute; bottom: 4px; right: 6px; left: 6px; text-align: right; background: rgba(0,0,0,0.6); color: rgba(255,255,255,0.85); font-size: 10px; padding: 2px 6px; border-radius: 4px; }
+
+  .question { font-size: 16px; font-weight: 800; text-align: center; margin: 8px 0 12px; line-height: 1.35; }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .options.singleCol { grid-template-columns: 1fr; }
+  .option { background: #152e56; border: 2px solid transparent; border-radius: 10px; padding: 12px 10px; font-size: 14px; font-weight: 700; cursor: pointer; text-align: center; color: #fff; min-height: 48px; }
+  .option:hover { background: #1B4F9E; }
+  .option.correct { background: #22c55e33; border-color: #22c55e; color: #22c55e; }
+  .option.wrong { background: #ef444433; border-color: #ef4444; color: #ef4444; }
+  .option.disabled { cursor: default; opacity: 0.6; }
+
+  .feedback { text-align: center; min-height: 22px; margin: 12px 0 6px; font-size: 14px; font-weight: 700; }
+  .feedback.good { color: #22c55e; }
+  .feedback.bad { color: #ef4444; }
+
+  /* Aircraft info card (shown on answer reveal in last sub-question) */
+  .infoCard { background: #122748; border: 1px solid #1B4F9E; border-radius: 12px; padding: 14px; margin: 10px 0; }
+  .infoCard h4 { color: #E3B23C; font-size: 11px; font-weight: 800; letter-spacing: 1px; margin-bottom: 6px; }
+  .infoCard .name { color: #fff; font-size: 18px; font-weight: 900; margin-bottom: 6px; }
+  .infoCard .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .infoCard .tag { background: #ffffff14; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; color: #94A3B8; }
+  .infoCard .tag b { color: #fff; }
+  .infoCard ul { list-style: none; padding: 0; }
+  .infoCard li { color: #cbd5e1; font-size: 13px; line-height: 1.45; padding: 3px 0 3px 14px; position: relative; }
+  .infoCard li:before { content: '·'; color: #3B82F6; position: absolute; left: 4px; font-weight: 900; }
+
+  .nextBtn { background: #3B82F6; color: #fff; border: 0; border-radius: 10px; padding: 12px 22px; font-weight: 800; font-size: 14px; cursor: pointer; display: block; margin: 12px auto 0; min-width: 160px; }
+
+  /* Result */
+  .result { text-align: center; padding: 30px 14px; }
+  .result .emoji { font-size: 60px; margin-bottom: 10px; }
+  .result .score { font-size: 60px; font-weight: 900; color: #E3B23C; }
+  .result .scoreLabel { color: #94A3B8; font-size: 13px; margin-bottom: 14px; }
+  .result .stats { color: #94A3B8; font-size: 14px; margin-bottom: 20px; }
+</style>
+<script>const __CRED={"14cd_-_Swissair_Airbus_A319-112;_HB-IPY@ZRH;15.02.1998_(5424583398).jpg": "© Aero Icarus from Zürich, Switzerland · CC BY-SA 2.0 · Wikimedia Commons", "21ay_-_Scandinavian_Airlines_MD-87;_OY-KHI@ZRH;22.04.1998_(5134779519).jpg": "© Aero Icarus from Zürich, Switzerland · CC BY-SA 2.0 · Wikimedia Commons", "28.10.72_1er_Vol_d'Airbus_(1972)_-_53Fi1992_(cropped).jpg": "© André Cros · CC BY-SA 4.0 · Wikimedia Commons", "A321_final_assembly_(9351765668).jpg": "© DearEdward from New York, NY, USA · CC BY 2.0 · Wikimedia Commons", "A330_and_A340_Seating_Capacity_vs_Range.svg": "© Mogumin · CC BY-SA 4.0 · Wikimedia Commons", "A340-600_clean-wing_bottom_plan-view.jpg": "© Olivier Cleynen · CC BY-SA 3.0 · Wikimedia Commons", "A340-642_flight_deck.jpg": "© Timo Breidenstein · GFDL 1.2 · Wikimedia Commons", "A350XWB_model_ILA_2008.png": "© ILA-boy · CC BY-SA 4.0 · Wikimedia Commons", "A350_First_Flight_-_Low_pass_02.jpg": "© Don-vip · CC BY-SA 3.0 · Wikimedia Commons", "A350xwb_nose_2009B.png": "© Luis E. Contreras (Hloutweg at en.wikipedia) · CC BY-SA 3.0 · Wikimedia Commons", "A380_Reveal_1.jpg": "© de:Benutzer:Xeper · CC BY-SA 3.0 · Wikimedia Commons", "A6-EDY_A380_Emirates_31_jan_2013_jfk_(8442269364)_(cropped).jpg": "© Maarten Visser from Capelle aan den IJssel, Nederland · CC BY-SA 2.0 · Wikimedia Commons", "A7-CJB_A319-133LR_Qatar_Airways_(5561141766).jpg": "© Steven Byles from Singapore, Singapore · CC BY-SA 2.0 · Wikimedia Commons", "ATR_72-600_-_50505204912.jpg": "© ATR Aircraft · CC BY-SA 2.0 · Wikimedia Commons", "AZU_AT72_F-WWEL!1195_3nov14_LFBO-1.jpg": "© Gyrostat · CC BY-SA 4.0 · Wikimedia Commons", "Aero_Spacelines_377SGT_Super_Guppy_Turbine,_Airbus_Skylink_AN0586290.jpg": "© Michel Gilliand · GFDL 1.2 · Wikimedia Commons", "Aeroflot_Ilyushin_Il-96-300_Petrov.jpg": "© Dmitry Petrov · CC BY-SA 3.0 · Wikimedia Commons", "AirBridgeCargo_Airlines_Boeing_747-200F_nose_loading_door_open_and_cargo_loader_at_Sheremetyevo_International_Airport.jpg": "© Aleksandr Markin · CC BY-SA 2.0 · Wikimedia Commons", "AirSerbia_ATR_72-600_fleet.jpg": "© Vladislv Ka · CC BY-SA 4.0 · Wikimedia Commons", "AirTanker_Services_white_unliveried_Airbus_A330-243,_registration_G-VYGM,_operating_on_lease_for_Thomas_Cook_Airlines,_departing_Manchester_Airport_(EGCC),_9_April_2019.jpg": "© Riik@mctr · CC BY-SA 2.0 · Wikimedia Commons", "Air_Transat_A310_(C-GTSF)_@_LHR,_Aug_2009.jpg": "© Konstantin Von Wedelstaedt · GFDL 1.2 · Wikimedia Commons", "Airbus_(A300-600ST)_Beluga_unloading_Columbus.jpg": "© Photo credit: NASA/Jim Grossmann · PD · Wikimedia Commons", "Airbus_A220-300.jpg": "© Romain COUPY · CC BY-SA 4.0 · Wikimedia Commons", "Airbus_A300B2-103_(F-WUAD)_at_Le_Bourget_Airport.jpg": "© Eduard Marmet · CC BY-SA 3.0 · Wikimedia Commons", "Airbus_A300_cross_section.jpg": "© Asiir at English Wikipedia · CC BY-SA 2.5 · Wikimedia Commons", "Airbus_A310-304,_Lufthansa_AN0422291.jpg": "© Konstantin von Wedelstaedt · GFDL 1.2 · Wikimedia Commons", "Airbus_A318-111,_Frontier_Airlines_AN1393354.jpg": "© Konstantin Von Wedelstaedt · GFDL 1.2 · Wikimedia Commons", "Airbus_A318_of_British_Airways_at_J.F.K._International_Airport_New_York_(USA).jpg": "© Roland Arhelger · CC BY-SA 4.0 · Wikimedia Commons", "Airbus_A319-151N,_Airbus_Industrie_JP9105933.jpg": "© Pedro Aragão · CC BY-SA 3.0 · Wikimedia Commons", "Airbus_A320-100_Air_France_(AFR)_F-GFKQ_-_MSN_002_(10655931213).jpg": "© Laurent ERRERA from L'Union, France · CC BY-SA 2.0 · Wikimedia Commons", "Airbus_A320-214,_Airbus_Industrie_JP7617615.jpg": "© Pedro Aragão · CC BY-SA 3.0 · Wikimedia Commons", "Airbus_A321-...,_Lufthansa_AN0620267.jpg": "© Raimund Stehmann · GFDL · Wikimedia Commons", "Airbus_A321-100_Lufthansa_(DLH)_D-AIRB_-_MSN_468_-_Named_Baden-Baden_(3526963624).jpg": "© Laurent ERRERA from L'Union, France · CC BY-SA 2.0 · Wikimedia Commons", "Airbus_A321-231(w)_‘N915US’_American_Airlines_(28442733186).jpg": "© Alan Wilson from Stilton, Peterborough, Cambs, UK · CC BY-SA 2.0 · Wikimedia Commons", "Airbus_A32X_family_v1.0.png": "© Julien.scavini · CC BY-SA 3.0 · Wikimedia Commons", "Airbus_A330-200F(F-WWYE)_(4337113707).jpg": "© Kentaro Iemoto from Tokyo, Japan · CC BY-SA 2.0 · Wikimedia Commons", "Airbus_A330-743L_Beluga_XL_F-WBXL_5D4_8634_(52256763679).jpg": "© Ronnie Macdonald from Chelmsford, United Kingdom · CC BY 2.0 · Wikimedia Commons", "Airbus_A330-743L_Beluga_XL_F-WBXL_5D4_8639_(52256763119).jpg": "© Ronnie Macdonald from Chelmsford, United Kingdom · CC BY 2.0 · Wikimedia Commons", "Airbus_A340-211,_Airbus_Industrie_AN0726637.jpg": "© Anthony Noble · GFDL 1.2 · Wikimedia Commons", "Airbus_A350-941_on_the_assembly_line_in_Toulouse.jpg": "© Bernd K · CC BY-SA 4.0 · Wikimedia Commons", "Airbus_A380_cross_section.svg": "© Clem Tillier · PD · Wikimedia Commons", "Airbus_Beluga_-_unloading_Columbus_at_KSC.jpg": "© Jim Grossmann / NASA · PD · Wikimedia Commons", "Airbus_Lagardère_-_Aéroconstellation.jpg": "© Duch · CC BY-SA 4.0 · Wikimedia Commons", "American_Airlines_MD-11_(6202604363).jpg": "© contri from Yonezawa-Shi, Yamagata, Japan · CC BY-SA 2.0 · Wikimedia Commons", "Antonov-225_main_landing_gear_2.jpg": "© Sergey Khantsis at English Wikipedia · CC BY 2.5 · Wikimedia Commons", "Antonov_An-225_at_Farnborough_1990_airshow_(2).jpg": "© Anthony Noble · GFDL 1.2 · Wikimedia Commons", "Antonov_An-225_with_Buran_at_Le_Bourget_1989_Manteufel.jpg": "© Ralf Manteufel · GFDL 1.2 · Wikimedia Commons", "Antonov_An-225_with_Soviet_space_shuttle_Buran_on_top.jpeg": "© Vasiliy Koba · CC BY-SA 4.0 · Wikimedia Commons", "Antonov_Design_Bureau_Antonov_An-225_Mriya_at_Leipzig_Halle_(EDDP-LEJ).jpg": "© Myroslav Kaplun · CC BY-SA 4.0 · Wikimedia Commons", "Aviaco_MD-88_EC-FIG_ORY_1999-09-11.png": "© Torsten Maiwald · GFDL 1.2 · Wikimedia Commons", "Avianca_Airbus_A318_(8367792269).jpg": "© Joao Carlos Medau from Campinas, Brazil · CC BY 2.0 · Wikimedia Commons", "B-727_Iberia_(cropped).jpg": "© Iberia Airlines · CC BY 2.0 · Wikimedia Commons", "B-747_Iberia.jpg": "© Iberia Airlines · CC BY 2.0 · Wikimedia Commons", "B727_Flight_Engineer's_Station_(7296917410).jpg": "© SWF Photography · CC BY-SA 2.0 · Wikimedia Commons", "Biman_Airbus_A310_Lofting-1.jpg": "© Chris Lofting · GFDL 1.2 · Wikimedia Commons", "Black_and_white_image_of_Boeing_727_production.jpg": "© Boeing Dreamscape · CC BY 2.0 · Wikimedia Commons", "Boeing_727_donation_22_(19744962922).jpg": "© University of the Fraser Valley · CC BY 2.0 · Wikimedia Commons", "Boeing_737-130,_Lufthansa_AN2056613.jpg": "© Steve Fitzgerald · GFDL 1.2 · Wikimedia Commons", "Boeing_737_family_v1.0.png": "© Julien.scavini · CC BY-SA 3.0 · Wikimedia Commons", "Boeing_737_patent_USD206035S.jpg": "© w:Boeing · PD · Wikimedia Commons", "Boeing_747_main_landing_gear.jpg": "© Arpingstone · PD · Wikimedia Commons", "Boeing_747_rollout_(3).jpg": "© SAS Scandinavian Airlines · PD · Wikimedia Commons", "Boeing_757-200_Farnborough_1982_Fitzgerald.jpg": "© Boeing_757-225_Farnborough_1982_Fitzgerald.jpg: Steve Fitzgerald derivative work · GFDL 1.2 · Wikimedia Commons", "Boeing_757-236_G-BNSF_Air_Europe_Newcastle_Airport.jpg": "© emdjt42 · CC BY-SA 2.0 · Wikimedia Commons", "Boeing_767-346ER_‘JA615J’_Japan_Airlines_(32667333977).jpg": "© Alan Wilson from Peterborough, Cambs, UK · CC BY-SA 2.0 · Wikimedia Commons", "Boeing_767_Everett,_Washington_production_view.jpg": "© Boeing_767_Everett,_Washington_production_line.jpg: David Axe derivative work: A · CC BY-SA 2.0 · Wikimedia Commons", "Boeing_767_over_Mount_Rainier,_circa_1980s.jpg": "© Seattle Municipal Archives · CC BY 2.0 · Wikimedia Commons", "Boeing_777-100_Trijet_Concept_Model.jpg": "© San Diego Air & Space Museum Archives · PD · Wikimedia Commons", "Boeing_777-222,_United_Airlines_JP6447146.jpg": "© Aldo Bidini · GFDL 1.2 · Wikimedia Commons", "Boeing_777-312,_Transaero_Airlines_AN2028975.jpg": "© Alex Beltyukov - RuSpotters Team · CC BY-SA 3.0 · Wikimedia Commons", "Boeing_777-367,_Cathay_Pacific_Airways_JP6823635.jpg": "© Aldo Bidini · GFDL 1.2 · Wikimedia Commons", "Boeing_777_in_then-Boeing_livery_K58552.jpg": "© Boeing Dreamscape · CC BY 2.0 · Wikimedia Commons", "Boeing_787_Dreamliner_(6809457674).jpg": "© Tomoaki INABA from Ibaraki, Japan · CC BY-SA 2.0 · Wikimedia Commons", "Boeing_787_N1015B_ANA_Airlines_(27611880663)_(cropped).jpg": "© pjs2005 from Hampshire, UK · CC BY-SA 2.0 · Wikimedia Commons", "Boeing_787_Roll-out.jpg": "© Yasuhiko Obara Yasobara · CC BY 2.5 · Wikimedia Commons", "Boeing_787_Section_41_final_assembly.jpg": "© markjhandel · CC BY 2.0 · Wikimedia Commons", "Boeing_787_first_flight.jpg": "© 787_First_Flight.jpg: Dave Sizer derivative work: Altair78 (talk) · CC BY 2.0 · Wikimedia Commons", "Boeing_787_first_flight_taxi_turn.jpg": "© Dave Sizer from Seattle, WA, USA · CC BY 2.0 · Wikimedia Commons", "Boeing_Factory_2002.jpg": "© Meutia Chaerani / Indradi Soemardjan http://www.indrani.net · CC BY 2.5 · Wikimedia Commons", "Bombardier_CL-600-2E25_Regional_Jet_CRJ-1000_NextGen,_Brit_Air_AN1967464.jpg": "© Alex Beltyukov - RuSpotters Team · CC BY-SA 3.0 · Wikimedia Commons", "Bombardier_CL-600-2E25_Regional_Jet_CRJ-1000_NextGen,_Brit_Air_AN1967566.jpg": "© Alex Beltyukov - RuSpotters Team · CC BY-SA 3.0 · Wikimedia Commons", "Bombardier_CRJ-100_Lufthansa_D-ACJJ_-_MSN_7298_-_Now_in_UTair_fleet_as_VQ-BGU_(3238726666).jpg": "© Laurent ERRERA from L'Union, France · CC BY-SA 2.0 · Wikimedia Commons", "Bombardier_CRJ550.png": "© ZLEA · CC0 · Wikimedia Commons", "Bombardier_CS100_(26889780191).jpg": "© Delta News Hub · CC BY 2.0 · Wikimedia Commons", "Bombardier_CS100_and_CS300_3-view_comparison.jpg": "© Paolo Cerutti · PD · Wikimedia Commons", "British_Airways_(G-EUNA)_Airbus_A318_at_London_City_Airport.jpg": "© YSSYguy at English Wikipedia · CC BY-SA 3.0 · Wikimedia Commons", "British_Airways_Boeing_757-200_Marmet.jpg": "© Eduard Marmet · CC BY-SA 3.0 · Wikimedia Commons", "CC-CVU_Airbus_A318_LAN_(8189463273).jpg": "© Aeroprints.com · CC BY-SA 3.0 · Wikimedia Commons", "CRJ-700_Interior_(2406590264).jpg": "© Cory W. Watts from Madison, Wisconsin, United States of America · CC BY-SA 2.0 · Wikimedia Commons", "CS100-FTV1.jpg": "© Alexandre Gouger · CC BY-SA 3.0 · Wikimedia Commons", "CSeries_AirAsia.jpg": "© DearEdward from New York, NY, USA · CC BY 2.0 · Wikimedia Commons", "CU-T1250@PEK_(20181107114529).jpg": "© N509FZ · CC BY-SA 4.0 · Wikimedia Commons", "Canadair_CL-600-2C10_Regional_Jet_CRJ-700,_United_Express_(SkyWest_Airlines)_AN1385675.jpg": "© Konstantin Von Wedelstaedt · GFDL 1.2 · Wikimedia Commons", "Cargo_bay_A300-600ST_Beluga.jpg": "© Duch.seb · CC BY-SA 3.0 · Wikimedia Commons", "Cathay_Pacific_Boeing_777-200;_B-HNL@HKG.jpg": "© Aero Icarus from Zürich, Switzerland · CC BY-SA 2.0 · Wikimedia Commons", "D-ALCL_(3119122609).jpg": "© Aleksandr Markin · CC BY-SA 2.0 · Wikimedia Commons", "DSC_3913-F-GSTD_(10386768453).jpg": "© Laurent ERRERA from L'Union, France · CC BY-SA 2.0 · Wikimedia Commons", "Delta_757-200_N713TW_on_final_approach_to_Boston_Dec_2024_2.jpg": "© 4300streetcar · CC BY 4.0 · Wikimedia Commons", "Delta_Air_Lines_B767-332_N130DL.jpg": "© Delta_Air_Lines_B767-300_N130DL.jpg: Richard Snyder from San Jose, CA, United St · CC BY-SA 2.0 · Wikimedia Commons", "Delta_Air_Lines_Boeing_767-232_Farnborough_1982_Fitzgerald.jpg": "© Delta_Air_Lines_Boeing_767-232_Fitzgerald.jpg: Steve Fitzgerald derivative work: · GFDL 1.2 · Wikimedia Commons", "Delta_McDonnell_Douglas_MD-90-30_N908DA_(2933350256).jpg": "© Eddie Maloney from North Las Vegas, USA · CC BY-SA 2.0 · Wikimedia Commons", "EC-JTU_(8544702097).jpg": "© Mark Harkin · CC BY 2.0 · Wikimedia Commons", "EGLF_-_Airbus_A350-941_-_F-WZNW.jpg": "© Steve Lynes · CC BY 2.0 · Wikimedia Commons", "F-GRZA_(7446799514).jpg": "© Eric Salard · CC BY-SA 2.0 · Wikimedia Commons", "F-GUGI_CDG_(49806325246).jpg": "© ERIC SALARD from Paris, FRANCE · CC BY-SA 2.0 · Wikimedia Commons", "F-WBXL_-_Airbus_A330-743L_Beluga_XL_(48928991596).jpg": "© Dylan Agbagni (CC0) from Bordeaux, France · CC0 · Wikimedia Commons", "F-WWAI_A320-131_Airbus_Industrie(prototype)_FAB_SEP88_(13753510323).jpg": "© Ken Fielding, derivative work Lämpel · CC BY-SA 3.0 · Wikimedia Commons", "F-WWEZ_(948)_ATR.72-212A(500)_FlyFireFly_TLS_30AUG11_(6097869500)_(cropped).jpg": "© Ken Fielding · CC BY-SA 3.0 · Wikimedia Commons", "Finnair_ATR-72_OH-KRL_at_EFHK_20030803.jpg": "© Pertti Sipilä · GFDL 1.2 · Wikimedia Commons", "Finnair_McDonnell_Douglas_MD-11_(OH-LGB)_landing_at_Helsinki-Vantaa_Airport.jpg": "© Te00 16:12, 23 September 2006 (UTC) · PD · Wikimedia Commons", "Fokker6.jpg": "© Austrian Airlines · CC BY-SA 2.0 · Wikimedia Commons", "Fokker_100_(F-28-0100),_American_Airlines_AN0145805.jpg": "© John Davies - CYOW Airport Watch · GFDL 1.2 · Wikimedia Commons", "Fokker_100_(KLM)_PH-OFN_(10676665315).jpg": "© Laurent ERRERA from L'Union, France · CC BY-SA 2.0 · Wikimedia Commons", "Frankfurt_Airport_Lufthansa_Airbus_A340-313_D-AIGY_(DSC02566).jpg": "© MarcelX42 · CC BY-SA 4.0 · Wikimedia Commons", "GE_CF6_engine_on_Aer_Lingus_A330-300.jpg": "© 4300streetcar · CC BY 4.0 · Wikimedia Commons", "HL7552_Airbus_A330-223_Korean_Air,_CS-TQM_Airbus_A340-313X_Strategic_Airlines_(HiFly)_and_VH-ZPL_'Samba_Blue'_Embraer_190-100IGW_Virgin_Blue_(Virgin_Australia)_(6600549415).jpg": "© Robert Frola · GFDL · Wikimedia Commons", "Hamburg-Finkenwerder_Airport_Airbus_Transport_International_Airbus_A300B4-608ST_F-GSTD_(DSC09656).jpg": "© MarcelX42 · CC BY-SA 4.0 · Wikimedia Commons", "Hamburg-Finkenwerder_Airport_Airbus_Transport_International_Airbus_A330-743L_Beluga_XL_F-GXLH_(DSC09365).jpg": "© MarcelX42 · CC BY-SA 4.0 · Wikimedia Commons", "ILA_2018,_Schönefeld_(1X7A5450).jpg": "© Matti Blume · CC BY-SA 4.0 · Wikimedia Commons", "Ilyushin_IL-96-300,_Aeroflot_JP6346948.jpg": "© Anton Bannikov · GFDL · Wikimedia Commons", "Interflug_Airbus_A310-300_Manteufel.jpg": "© Ralf Manteufel · GFDL 1.2 · Wikimedia Commons", "Iran_Air_Airbus_A300-605R;_EP-IBD@FRA;06.07.2011_603ks_(5915220574).jpg": "© Aero Icarus from Zürich, Switzerland · CC BY-SA 2.0 · Wikimedia Commons", "Italian_Air_Force,_MM62209,_Airbus_A319-115(CJ)_(37176087630).jpg": "© Anna Zvereva from Tallinn, Estonia · CC BY-SA 2.0 · Wikimedia Commons", "JAL_A300-600R_(JA014D)_@Tokyo.jpg": "© Kentaro Iemoto from Tokyo, Japan · CC BY-SA 2.0 · Wikimedia Commons", "JT9D_on_747.JPG": "© Mgw89 · CC BY-SA 3.0 · Wikimedia Commons", "LH_DLH_Lufthansa_Airlines_Airbus_A319_D-AILK_(48832870811).jpg": "© Riik@mctr · CC BY-SA 2.0 · Wikimedia Commons", "Lufthansa.a321-100.d-aire.arp.jpg": "© Arpingstone · PD · Wikimedia Commons", "Lufthansa_A340-600_D-AIHX_on_final_approach_to_Boston_Oct_2024_3.jpg": "© 4300streetcar · CC BY 4.0 · Wikimedia Commons", "Lufthansa_Boeing_737-100_in_Zurich_1981.jpg": "© Eduard Marmet · CC BY-SA 3.0 · Wikimedia Commons", "Lufthansa_and_Swissair_A310-200.jpg": "© Udo K. Haafke · GFDL 1.2 · Wikimedia Commons", "MD-87_(N291EA).jpg": "© Bmurphy380 · CC BY-SA 4.0 · Wikimedia Commons", "MD11_AND_DC10_varig_comparison.jpg": "© Boeing 757 maya · PD · Wikimedia Commons", "MD83_Aircraft_of_TezJet.jpg": "© AKS.9955 · CC0 · Wikimedia Commons", "Maeder_Herbert_LBS_SR04-005067_(cropped).jpg": "© Fotograf: Herbert Maeder · CC BY-SA 4.0 · Wikimedia Commons", "McDonnell_Douglas_MD-11,_KLM_Royal_Dutch_Airlines_JP6102340.jpg": "© Dale Coleman · GFDL 1.2 · Wikimedia Commons", "McDonnell_Douglas_MD-11P_KLM_PH-KCC.jpg": "© Björn Strey · CC BY-SA 2.0 · Wikimedia Commons", "N162UW_(45250787704).jpg": "© Jeroen Stroes Aviation Photography from Netherlands · CC BY 2.0 · Wikimedia Commons", "N466SW_LAX_(30314755488).jpg": "© ERIC SALARD from PARIS, FRANCE · CC BY-SA 2.0 · Wikimedia Commons", "Northwest_Boeing_727_airstair_(1975).jpg": "© Robert Rynerson from Denver, U.S.A. · CC BY 2.5 · Wikimedia Commons", "OD-TAL_Canadair_CRJ.100LR_Flight_Deck_(7608261422).jpg": "© Aeroprints.com · CC BY-SA 3.0 · Wikimedia Commons", "Overdracht_1e_Fokker-100_aan_Swissair_violist_Jaap_van_Zweden_op_de_trap_van_de,_Bestanddeelnr_934-1989.jpg": "© Rob Croes for Anefo · CC0 · Wikimedia Commons", "PH-MKH_Fokker_100(prototype)_Fokker_FAB_SEP88_(13753505603).jpg": "© Ken Fielding · CC BY-SA 3.0 · Wikimedia Commons", "PS-90A.jpg": "© ru:User:Dzerod · CC BY-SA 3.0 · Wikimedia Commons", "Pan_Am_A300_and_A310.jpg": "© Dietmar Plath · CC BY-SA 4.0 · Wikimedia Commons", "ParsAir_EP-PAC.jpg": "© Amin Noubahar · CC BY 4.0 · Wikimedia Commons", "Pharmair_Corp_Airbus_A319CJ_Unterspann.jpg": "© Frank Unterspann · GFDL · Wikimedia Commons", "Polet_Ilyushin_Il-96-400T_at_MEL_Nazarinia.jpg": "© Mehdi Nazarinia · GFDL 1.2 · Wikimedia Commons", "Pratt_&_Whitney_Canada_PW123_retouched.jpg": "© Flickr user cliff1066™ (original photo) Olivier Cleynen (photo editing) · CC BY 2.0 · Wikimedia Commons", "QantasLink_Fokker_100_VH-NHC_Perth_2019_(01).jpg": "© Bahnfrend · CC BY-SA 4.0 · Wikimedia Commons", "Rossiya_Ilyushin_Il-96_RA-96012.jpg": "© Sergey Riabsev · GFDL 1.2 · Wikimedia Commons", "S-duct-Boeing-727.jpg": "© Juras14 · CC BY-SA 4.0 · Wikimedia Commons", "Second_floor.A-380_(4020687953).jpg": "© Aleksandr Markin · CC BY-SA 2.0 · Wikimedia Commons", "Singapore_Airlines_A380-841_(9V-SKB)_landing_at_Singapore_Changi_Airport_(3).jpg": "© Aldo Bidini · GFDL 1.2 · Wikimedia Commons", "South_African_Airlink_Boeing_737-200_Advanced_Smith.jpg": "© File:South African Airlink Boeing 737-200 Smith.jpg: Montague Smith derivative w · GFDL 1.2 · Wikimedia Commons", "Transavia_Airlines_Boeing_757-2K2_Wedelstaedt.jpg": "© Konstantin von Wedelstaedt · GFDL 1.2 · Wikimedia Commons", "Trent_700_-_DSC_8123-F-WWCR_-_MSN_1462_(10513329855)_(cropped).jpg": "© Laurent ERRERA from L'Union, France · CC BY-SA 2.0 · Wikimedia Commons", "Turkish_Airlines,_Airbus_A330-300_TC-JNL_NRT_(23708073592).jpg": "© Masakatsu Ukon · CC BY-SA 2.0 · Wikimedia Commons", "United_Airbus_A319_(13942617705).jpg": "© Joao Carlos Medau from Campinas, Brazil · CC BY 2.0 · Wikimedia Commons", "United_Airlines_Boeing_767-222;_N602UA,_May_1990_(5424568174).jpg": "© Aero Icarus from Zürich, Switzerland · CC BY-SA 2.0 · Wikimedia Commons", "United_Express_Bombardier_CRJ_200s_at_Denver_International_Airport.jpg": "© Quintin Soloviev · CC BY-SA 4.0 · Wikimedia Commons"};function creditFor(u){try{const p=decodeURIComponent(u).split("/");const i=p.indexOf("thumb");const n=(i>=0?p[i+3]:p[p.length-1]).replace(/ /g,"_");return __CRED[n]||"Wikimedia Commons";}catch(e){return "Wikimedia Commons";}}</script><script>window.ATCO_TIER='premium';</script></head>
+<body>
+<div id="app">
+  <header>
+    <h1>✈️ Quel est cet avion ?</h1>
+    <span class="badge" id="modeBadge">CONFIGURATION</span>
+  </header>
+
+  <!-- INTRO -->
+  <section class="intro" id="intro">
+    <h2>Devine l’avion</h2>
+    <p>Photo de l’avion → identifie-le. Après ta réponse, on te donne les indices pour le reconnaître. 10 manches.</p>
+
+    <div class="sectionLabel">NIVEAU</div>
+    <div class="levelGrid">
+      <div class="levelCard active" data-level="easy">
+        <h3>🟢 Facile</h3>
+        <div class="desc">Les grands classiques : famille A320, A330, A380, B737, B747, B777, B787.</div>
+      </div>
+      <div class="levelCard" data-level="medium">
+        <h3>🟡 Moyen</h3>
+        <div class="desc">+ A300, A310, A340, A350, A220, B757, B767, MD-80, MD-11.</div>
+      </div>
+      <div class="levelCard" data-level="hard">
+        <h3>🔴 Difficile</h3>
+        <div class="desc">+ régionaux et spéciaux : CRJ-200/900/1000, F100, ATR-72, IL-96, Beluga, An-225.</div>
+      </div>
+    </div>
+
+    <div class="sectionLabel">MODE</div>
+    <div class="modeRow">
+      <button class="modePill active" data-mode="model">📌 Modèle seul</button>
+      <button class="modePill" data-mode="all">🎯 Modèle + WTC + Envergure</button>
+    </div>
+
+    <button class="primary" id="startBtn">Commencer — 10 manches</button>
+  </section>
+
+  <!-- GAME -->
+  <section class="game" id="game" style="display:none">
+    <div class="topbar">
+      <button class="closeBtn" id="quitBtn" title="Salir">✕</button>
+      <div class="pill"><span class="lbl">MANCHE</span><span class="v" id="hdrRound">1/10</span></div>
+      <div class="pill scorePill"><span class="lbl">SCORE</span><span class="v" id="hdrScore">0</span></div>
+      <span class="subQ" id="subQIndicator"></span>
+    </div>
+    <div class="photoWrap">
+      <div class="loading" id="photoLoading">Chargement de la photo…</div>
+      <img id="photo" style="display:none" alt="Aircraft" />
+      <div class="attribution" id="attribution"></div>
+    </div>
+    <div class="question" id="question">—</div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+    <div id="infoCardWrap"></div>
+    <button class="nextBtn" id="nextBtn" style="display:none">Suivant →</button>
+  </section>
+
+  <!-- RESULT -->
+  <section class="result" id="result" style="display:none">
+    <div class="emoji">✈️🎯</div>
+    <div class="score" id="finalScore">0</div>
+    <div class="scoreLabel" id="finalScoreLabel">bonnes réponses</div>
+    <div class="stats" id="finalStats">—</div>
+    <button class="primary" id="againBtn">Une autre manche</button>
+    <a href="/books/aviation.html" target="_blank" rel="noopener"
+       style="display:block;margin-top:18px;color:#F2B544;font-weight:700;text-decoration:none;line-height:1.4">
+      📕 Tu veux tous les reconnaître ? Le livre « Reconnaître les avions de ligne » →</a>
+  </section>
+</div>
+
+<script>
+// ── Aircraft catalog (données du PDF Connaissances générales SDP LEMD) ──
+// WTC: L (Light) · M (Medium) · H (Heavy) · J (Super, A380 uniquement)
+// Env: ICAO Aerodrome Reference Code Letter (A-F) selon l’envergure de l’avion
+//      A <15m · B 15-24m · C 24-36m · D 36-52m · E 52-65m · F 65-80m
+//
+// `wikiSlugs` = lista de slugs a probar en es.wikipedia y en.wikipedia para sacar foto.
+// `features` = bullets distintivos del PDF.
+
+const PLANES = [
+  // === EASY ===
+  { id: 'a320', name: 'Airbus A320', wtc: 'M', env: 'C', tier: 'easy',
+    wikiSlugs: ['Airbus_A320', 'Airbus_A320_family'],
+    features: [
+      '« Wingtip fences » en bout d’aile (et désormais des « sharklets »).',
+      'Vitres latérales du pare-brise découpées en haut, côté extérieur.',
+      'Le carénage ventral et de jonction aile-fuselage est très visible.',
+      'Train principal à 2 paires de roues.',
+      'Deux issues de secours au-dessus de chaque aile (signe distinctif de l’A320).',
+    ] },
+  { id: 'a330', name: 'Airbus A330', wtc: 'H', env: 'E', tier: 'easy',
+    wikiSlugs: ['Airbus_A330', 'Airbus_A330_family'],
+    features: [
+      '2 moteurs sous les ailes — ne pas confondre avec l’A340 (qui en a 4).',
+      'Train principal à bogies de 2 paires de roues.',
+      'Train avant légèrement en arrière de la première porte du fuselage.',
+      '« Winglets » en bout d’aile.',
+      'Vitres latérales du pare-brise découpées (signe Airbus).',
+    ] },
+  { id: 'a380', name: 'Airbus A380', wtc: 'J', env: 'F', tier: 'easy',
+    wikiSlugs: ['Airbus_A380'],
+    features: [
+      'Deux ponts passagers complets. Seul avion de catégorie J (Super Heavy).',
+      '4 moteurs. Envergure F (la plus grande catégorie).',
+      'Train principal : 4 jambes — 2 extérieures à 4 roues + 2 centrales à 6 roues.',
+    ] },
+  { id: 'b737', name: 'Boeing 737', wtc: 'M', env: 'C', tier: 'easy',
+    wikiSlugs: ['Boeing_737', 'Boeing_737_Next_Generation', 'Boeing_737_MAX'],
+    features: [
+      'Nez plus effilé que celui de l’A320.',
+      'Bas du pare-brise : angle en « V » à la jonction des vitres latérales (signe Boeing).',
+      'Nacelles moteurs aplaties en partie basse (signe emblématique du 737).',
+      'Dérive reliée au fuselage par un carénage dorsal.',
+      'Beaucoup de B737 ont des winglets (d’origine ou installés après coup).',
+    ] },
+  { id: 'b747', name: 'Boeing 747', wtc: 'H', env: 'E', tier: 'easy',
+    wikiSlugs: ['Boeing_747', 'Boeing_747-400'],
+    features: [
+      '4 moteurs. Le seul doté de la célèbre « bosse ».',
+      'Le poste de pilotage se trouve sur le pont supérieur.',
+      'La version 747-8 est en Envergure F (la plus grande, avec l’A380).',
+    ] },
+  { id: 'b777', name: 'Boeing 777', wtc: 'H', env: 'E', tier: 'easy',
+    wikiSlugs: ['Boeing_777'],
+    features: [
+      'Moteurs de très grande taille — les plus gros de la famille Boeing.',
+      'Pas de winglets. À la place, des « raked tips » (saumons inclinés).',
+      'Train principal à 3 paires de roues (6 roues par bogie).',
+      'Le cône de queue se termine complètement à plat, verticalement.',
+    ] },
+  { id: 'b787', name: 'Boeing 787', wtc: 'H', env: 'E', tier: 'easy',
+    wikiSlugs: ['Boeing_787_Dreamliner', 'Boeing_787'],
+    features: [
+      'Bords de nacelle (moteur) dentelés — signe unique.',
+      'Cockpit très reconnaissable : grand pare-brise à 4 panneaux continus.',
+      'La queue se termine en cône doux.',
+    ] },
+
+  // === MEDIUM ===
+  { id: 'a300', name: 'Airbus A300', wtc: 'H', env: 'D', tier: 'medium',
+    wikiSlugs: ['Airbus_A300'],
+    features: [
+      'Fuselage large (premier wide-body d’Airbus).',
+      'Les hublots sont légèrement inclinés vers le haut.',
+      'Cadre supérieur du pare-brise en ligne droite horizontale (contrairement au « V » de Boeing).',
+      'Dessus du fuselage horizontal jusqu’à la tuyère de l’APU.',
+    ] },
+  { id: 'a310', name: 'Airbus A310', wtc: 'H', env: 'D', tier: 'medium',
+    wikiSlugs: ['Airbus_A310'],
+    features: [
+      'En gros un A300 raccourci, destiné au court/moyen-courrier.',
+      'Mêmes signes Airbus : pare-brise horizontal, hublots inclinés.',
+    ] },
+  { id: 'a318', name: 'Airbus A318', wtc: 'M', env: 'C', tier: 'medium',
+    wikiSlugs: ['Airbus_A318'],
+    features: [
+      'C’est la version la PLUS COURTE de la famille A320.',
+      'C’est la version avec la dérive la PLUS HAUTE de toute la famille.',
+    ] },
+  { id: 'a319', name: 'Airbus A319', wtc: 'M', env: 'C', tier: 'medium',
+    wikiSlugs: ['Airbus_A319'],
+    features: [
+      'Le suivant en longueur après l’A318 (plus long que l’A318, plus court que l’A320).',
+      'Une issue de secours au-dessus de chaque aile (parfois deux chez les low-cost).',
+    ] },
+  { id: 'a321', name: 'Airbus A321', wtc: 'M', env: 'C', tier: 'medium',
+    wikiSlugs: ['Airbus_A321'],
+    features: [
+      'C’est la version la PLUS LONGUE de la famille A320.',
+      'Se distingue par ses DEUX PORTES DE SECOURS SUPPLÉMENTAIRES (pas au-dessus des ailes).',
+    ] },
+  { id: 'a340', name: 'Airbus A340', wtc: 'H', env: 'E', tier: 'medium',
+    wikiSlugs: ['Airbus_A340'],
+    features: [
+      '4 moteurs — la clé pour le distinguer de l’A330.',
+      'Train principal avec une troisième jambe centrale à une paire de roues sous le fuselage.',
+      'Winglets plus inclinés que ceux de l’IL-96.',
+    ] },
+  { id: 'a350', name: 'Airbus A350', wtc: 'H', env: 'E', tier: 'medium',
+    wikiSlugs: ['Airbus_A350', 'Airbus_A350_XWB'],
+    features: [
+      '« Masque de raton laveur » : cadre noir autour des vitres du cockpit qui se prolonge vers l’arrière.',
+      '6 vitres au cockpit (contre 4 sur A330/A340).',
+      'Winglets recourbés vers le haut.',
+      '2 gros moteurs, fuselage en composite.',
+    ] },
+  { id: 'a220', name: 'Airbus A220', wtc: 'M', env: 'C', tier: 'medium',
+    wikiSlugs: ['Airbus_A220'],
+    features: [
+      'Ex-Bombardier CSeries — plus petit que l’A319.',
+      'Cockpit à 4 grandes vitres arrondies.',
+      'Moteurs Pratt & Whitney PW1500G très modernes.',
+    ] },
+  { id: 'b757', name: 'Boeing 757', wtc: 'H', env: 'D', tier: 'medium',
+    wikiSlugs: ['Boeing_757'],
+    features: [
+      'Quatre roues par bogie sur les deux « jambes » du train principal.',
+      'Le train avant sort en arrière de la première porte du fuselage.',
+      'Le fuselage est nettement HAUT par rapport au sol.',
+      'Haut et bas du pare-brise en forme de V (typique Boeing).',
+    ] },
+  { id: 'b767', name: 'Boeing 767', wtc: 'H', env: 'D', tier: 'medium',
+    wikiSlugs: ['Boeing_767'],
+    features: [
+      'Train avant DEVANT la première porte du fuselage (contre derrière sur le B757).',
+      'Dérive reliée directement au fuselage SANS courbe (contrairement à l’A300/A310).',
+      'Haut et bas du pare-brise en V (Boeing).',
+    ] },
+  { id: 'md11', name: 'McDonnell Douglas MD-11', wtc: 'H', env: 'D', tier: 'medium',
+    wikiSlugs: ['McDonnell_Douglas_MD-11'],
+    features: [
+      'Triréacteur : un MOTEUR CENTRAL intégré dans la dérive.',
+      'Les vitres du pare-brise sont très reconnaissables (longues et étroites).',
+      '« Winglets » qui s’étendent vers le haut et vers le bas (uniques).',
+      'Train principal : 2 jambes à 4 roues + train central à 2 roues sous le fuselage.',
+    ] },
+  { id: 'md80', name: 'McDonnell Douglas MD-80', wtc: 'M', env: 'C', tier: 'medium',
+    wikiSlugs: ['McDonnell_Douglas_MD-80'],
+    features: [
+      'Plus haut et plus large que les CRJ.',
+      'Moteurs À L’ARRIÈRE, sous le prolongement de la ligne des hublots (en queue).',
+      '« Aerodynamic strakes » (ailettes métalliques allongées) sur le nez et les moteurs.',
+      'Les ailes N’ONT PAS de wingtips.',
+      'Dérive reliée au fuselage par une légère courbe.',
+    ] },
+
+  // === HARD ===
+  { id: 'crj2', name: 'Bombardier CRJ200', wtc: 'M', env: 'B', tier: 'hard',
+    wikiSlugs: ['Bombardier_CRJ200', 'Bombardier_CRJ100/200'],
+    features: [
+      'Plus petite envergure (classe B) — petit jet régional.',
+      'Winglets en bout d’aile.',
+      'Moteurs au-dessus de la ligne des hublots (moteurs en queue).',
+      'Carénage moteur court qui laisse voir la tuyère (métallique, non peinte).',
+      'Nez pointu. Pare-brise et nez forment une ligne continue jusqu’au radôme.',
+    ] },
+  { id: 'crj9', name: 'Bombardier CRJ900', wtc: 'M', env: 'C', tier: 'hard',
+    wikiSlugs: ['Bombardier_CRJ700_series', 'Bombardier_CRJ900'],
+    features: [
+      'Version agrandie du CRJ200, avec des améliorations.',
+      'Queue redessinée, plus large et sans arêtes (arrière conique).',
+      'Garde les moteurs en queue et le nez pointu du CRJ.',
+    ] },
+  { id: 'crjx', name: 'Bombardier CRJ1000', wtc: 'M', env: 'C', tier: 'hard',
+    wikiSlugs: ['Bombardier_CRJ1000', 'Bombardier_CRJ700_series'],
+    features: [
+      'Anciennement désigné CRJ900X — allongement du CRJ900.',
+      'Version la plus longue de la famille CRJ.',
+    ] },
+  { id: 'f100', name: 'Fokker 100', wtc: 'M', env: 'C', tier: 'hard',
+    wikiSlugs: ['Fokker_100'],
+    features: [
+      'Les ailes ont un carénage spécifique sur l’extrados et le bord de fuite.',
+      'PAS de becs (slats).',
+      'Moteurs dans le prolongement de la ligne des hublots (en queue).',
+      'Nez arrondi aux lignes nettes au niveau du radôme.',
+      'Dérive reliée au fuselage par un carénage dorsal.',
+      'Sortie APU à l’arrière du fuselage, près du moteur droit.',
+    ] },
+  { id: 'il96', name: 'Ilyushin IL-96', wtc: 'H', env: 'E', tier: 'hard',
+    wikiSlugs: ['Ilyushin_Il-96'],
+    features: [
+      '4 moteurs, PLUS RAPPROCHÉS les uns des autres que sur l’A340.',
+      'Train principal avec troisième jambe centrale à QUATRE roues (contre deux sur l’A340).',
+      'Vitres latérales du pare-brise plus découpées que chez Airbus.',
+      'Winglets PLUS GRANDS et moins inclinés que sur l’A340.',
+      'Gouverne de profondeur plus proche du cône de queue que sur l’A340.',
+    ] },
+  { id: 'beluga', name: 'Airbus A300-600ST Beluga', wtc: 'H', env: 'D', tier: 'hard',
+    wikiSlugs: ['Airbus_Beluga'],
+    features: [
+      'Cargo spécial Airbus pour transporter des pièces d’avion — successeur du Super Guppy.',
+      'Énorme bosse (soute) au-dessus du fuselage principal.',
+      'A remplacé l’A300 standard pour le transport interne d’Airbus.',
+    ] },
+  { id: 'belugaxl', name: 'Airbus A330-700L Beluga XL', wtc: 'H', env: 'E', tier: 'hard',
+    wikiSlugs: ['Airbus_BelugaXL', 'Airbus_Beluga_XL'],
+    features: [
+      'Entré en service en 2019. Basé sur l’A330-200 (le Beluga classique était un A300).',
+      'Énorme extension sur le dessus du fuselage (plus grande que sur le Beluga classique).',
+      'Livrée typique avec un « sourire » et des « yeux » sur le nez.',
+    ] },
+  { id: 'an225', name: 'Antonov An-225', wtc: 'H', env: 'F', tier: 'hard',
+    wikiSlugs: ['Antonov_An-225_Mriya', 'Antonov_An-225'],
+    features: [
+      '6 moteurs — le plus gros avion de transport jamais construit.',
+      'Train principal avec 14 jambes de roues au total.',
+      'Conçu pour transporter la navette spatiale soviétique Bourane.',
+    ] },
+  { id: 'atr72', name: 'ATR 72', wtc: 'M', env: 'C', tier: 'hard',
+    wikiSlugs: ['ATR_72'],
+    features: [
+      'Biturbopropulseur (PAS un jet). Aile haute au-dessus du fuselage.',
+      'Moteurs Pratt & Whitney PW127 avec grandes hélices à 6 pales.',
+      'Train principal logé dans un carénage latéral du fuselage.',
+    ] },
+  { id: 'b727', name: 'Boeing 727', wtc: 'M', env: 'C', tier: 'hard',
+    wikiSlugs: ['Boeing_727'],
+    features: [
+      'Triréacteur : 3 moteurs en queue — 2 latéraux + 1 central (S-duct).',
+      'Empennage horizontal en « T » (au sommet de la dérive).',
+      'Petite envergure, fuselage long. Ancien (années 60-80).',
+    ] },
+];
+
+// ── WTC labels & Envergadura labels ────────────────────────────────
+const WTC_LABELS = {
+  L: 'L — Light (<7t)',
+  M: 'M — Medium (7-136t)',
+  H: 'H — Heavy (>136t)',
+  J: 'J — Super (A380)',
+};
+const ENV_LABELS = {
+  A: 'A (<15m)',
+  B: 'B (15-24m)',
+  C: 'C (24-36m)',
+  D: 'D (36-52m)',
+  E: 'E (52-65m)',
+  F: 'F (65-80m)',
+};
+
+const TIER_ORDER = ['easy', 'medium', 'hard'];
+function poolForLevel(level) {
+  const idx = TIER_ORDER.indexOf(level);
+  return PLANES.filter(p => TIER_ORDER.indexOf(p.tier) <= idx);
+}
+
+// ── State ─────────────────────────────────────────────────────────
+let state = {
+  level: 'easy',
+  mode: 'model',  // 'model' | 'all'
+  round: 0,
+  score: 0,
+  totalSubQs: 0,
+  pool: [],
+  played: [],
+  currentPlane: null,
+  subQueue: [],   // for 'all' mode: ['model','wtc','env']; for 'model' mode: ['model']
+  subIdx: 0,
+  answered: false,
+};
+
+// ── Bakeado: URLs Wikipedia pre-fetched (sin fetch en WebView) ──
+const BAKED_PHOTOS = {"a320":["https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Airbus_A320-214%2C_Airbus_Industrie_JP7617615.jpg/500px-Airbus_A320-214%2C_Airbus_Industrie_JP7617615.jpg","https://upload.wikimedia.org/wikipedia/en/thumb/7/73/Joint_European_Transport_JET2.jpg/330px-Joint_European_Transport_JET2.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/F-WWAI_A320-131_Airbus_Industrie%28prototype%29_FAB_SEP88_%2813753510323%29.jpg/1280px-F-WWAI_A320-131_Airbus_Industrie%28prototype%29_FAB_SEP88_%2813753510323%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Airbus_A320-100_Air_France_%28AFR%29_F-GFKQ_-_MSN_002_%2810655931213%29.jpg/1280px-Airbus_A320-100_Air_France_%28AFR%29_F-GFKQ_-_MSN_002_%2810655931213%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Airbus_A321-100_Lufthansa_%28DLH%29_D-AIRB_-_MSN_468_-_Named_Baden-Baden_%283526963624%29.jpg/500px-Airbus_A321-100_Lufthansa_%28DLH%29_D-AIRB_-_MSN_468_-_Named_Baden-Baden_%283526963624%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/14cd_-_Swissair_Airbus_A319-112%3B_HB-IPY%40ZRH%3B15.02.1998_%285424583398%29.jpg/1280px-14cd_-_Swissair_Airbus_A319-112%3B_HB-IPY%40ZRH%3B15.02.1998_%285424583398%29.jpg"],"a330":["https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Turkish_Airlines%2C_Airbus_A330-300_TC-JNL_NRT_%2823708073592%29.jpg/1280px-Turkish_Airlines%2C_Airbus_A330-300_TC-JNL_NRT_%2823708073592%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/A330_and_A340_Seating_Capacity_vs_Range.svg/500px-A330_and_A340_Seating_Capacity_vs_Range.svg.png","https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/HL7552_Airbus_A330-223_Korean_Air%2C_CS-TQM_Airbus_A340-313X_Strategic_Airlines_%28HiFly%29_and_VH-ZPL_%27Samba_Blue%27_Embraer_190-100IGW_Virgin_Blue_%28Virgin_Australia%29_%286600549415%29.jpg/1280px-thumbnail.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Trent_700_-_DSC_8123-F-WWCR_-_MSN_1462_%2810513329855%29_%28cropped%29.jpg/960px-Trent_700_-_DSC_8123-F-WWCR_-_MSN_1462_%2810513329855%29_%28cropped%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Airbus_A330-200F%28F-WWYE%29_%284337113707%29.jpg/960px-Airbus_A330-200F%28F-WWYE%29_%284337113707%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/GE_CF6_engine_on_Aer_Lingus_A330-300.jpg/960px-GE_CF6_engine_on_Aer_Lingus_A330-300.jpg"],"a380":["https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/A6-EDY_A380_Emirates_31_jan_2013_jfk_%288442269364%29_%28cropped%29.jpg/1280px-A6-EDY_A380_Emirates_31_jan_2013_jfk_%288442269364%29_%28cropped%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Airbus_A380_cross_section.svg/500px-Airbus_A380_cross_section.svg.png","https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Airbus_Lagard%C3%A8re_-_A%C3%A9roconstellation.jpg/1280px-Airbus_Lagard%C3%A8re_-_A%C3%A9roconstellation.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/A380_Reveal_1.jpg/1280px-A380_Reveal_1.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Second_floor.A-380_%284020687953%29.jpg/500px-Second_floor.A-380_%284020687953%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Singapore_Airlines_A380-841_%289V-SKB%29_landing_at_Singapore_Changi_Airport_%283%29.jpg/500px-Singapore_Airlines_A380-841_%289V-SKB%29_landing_at_Singapore_Changi_Airport_%283%29.jpg"],"b737":["https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/South_African_Airlink_Boeing_737-200_Advanced_Smith.jpg/500px-South_African_Airlink_Boeing_737-200_Advanced_Smith.jpg","https://upload.wikimedia.org/wikipedia/en/thumb/6/6a/1964_Boeing_737_concept.png/500px-1964_Boeing_737_concept.png","https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Boeing_737_patent_USD206035S.jpg/500px-Boeing_737_patent_USD206035S.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Boeing_737_family_v1.0.png/1280px-Boeing_737_family_v1.0.png","https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Boeing_737-130%2C_Lufthansa_AN2056613.jpg/500px-Boeing_737-130%2C_Lufthansa_AN2056613.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Lufthansa_Boeing_737-100_in_Zurich_1981.jpg/500px-Lufthansa_Boeing_737-100_in_Zurich_1981.jpg"],"b747":["https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/B-747_Iberia.jpg/1280px-B-747_Iberia.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/AirBridgeCargo_Airlines_Boeing_747-200F_nose_loading_door_open_and_cargo_loader_at_Sheremetyevo_International_Airport.jpg/500px-AirBridgeCargo_Airlines_Boeing_747-200F_nose_loading_door_open_and_cargo_loader_at_Sheremetyevo_International_Airport.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/JT9D_on_747.JPG/1280px-JT9D_on_747.JPG","https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Boeing_Factory_2002.jpg/1280px-Boeing_Factory_2002.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Boeing_747_rollout_%283%29.jpg/1280px-Boeing_747_rollout_%283%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Boeing_747_main_landing_gear.jpg/500px-Boeing_747_main_landing_gear.jpg"],"b777":["https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Cathay_Pacific_Boeing_777-200%3B_B-HNL%40HKG.jpg/1280px-Cathay_Pacific_Boeing_777-200%3B_B-HNL%40HKG.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Boeing_777-100_Trijet_Concept_Model.jpg/500px-Boeing_777-100_Trijet_Concept_Model.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Boeing_777-312%2C_Transaero_Airlines_AN2028975.jpg/500px-Boeing_777-312%2C_Transaero_Airlines_AN2028975.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Boeing_777_in_then-Boeing_livery_K58552.jpg/1280px-Boeing_777_in_then-Boeing_livery_K58552.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Boeing_777-222%2C_United_Airlines_JP6447146.jpg/500px-Boeing_777-222%2C_United_Airlines_JP6447146.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Boeing_777-367%2C_Cathay_Pacific_Airways_JP6823635.jpg/500px-Boeing_777-367%2C_Cathay_Pacific_Airways_JP6823635.jpg"],"b787":["https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Boeing_787_N1015B_ANA_Airlines_%2827611880663%29_%28cropped%29.jpg/1280px-Boeing_787_N1015B_ANA_Airlines_%2827611880663%29_%28cropped%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Boeing_787_Dreamliner_%286809457674%29.jpg/500px-Boeing_787_Dreamliner_%286809457674%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Boeing_787_Section_41_final_assembly.jpg/1280px-Boeing_787_Section_41_final_assembly.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Boeing_787_Roll-out.jpg/500px-Boeing_787_Roll-out.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Boeing_787_first_flight_taxi_turn.jpg/1280px-Boeing_787_first_flight_taxi_turn.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Boeing_787_first_flight.jpg/1280px-Boeing_787_first_flight.jpg"],"a300":["https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Iran_Air_Airbus_A300-605R%3B_EP-IBD%40FRA%3B06.07.2011_603ks_%285915220574%29.jpg/1280px-Iran_Air_Airbus_A300-605R%3B_EP-IBD%40FRA%3B06.07.2011_603ks_%285915220574%29.jpg","https://upload.wikimedia.org/wikipedia/en/3/35/Hawker-Nord-Breguet_HBN100.png","https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/28.10.72_1er_Vol_d%27Airbus_%281972%29_-_53Fi1992_%28cropped%29.jpg/1280px-28.10.72_1er_Vol_d%27Airbus_%281972%29_-_53Fi1992_%28cropped%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Airbus_A300_cross_section.jpg/500px-Airbus_A300_cross_section.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Airbus_A300B2-103_%28F-WUAD%29_at_Le_Bourget_Airport.jpg/500px-Airbus_A300B2-103_%28F-WUAD%29_at_Le_Bourget_Airport.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/JAL_A300-600R_%28JA014D%29_%40Tokyo.jpg/500px-JAL_A300-600R_%28JA014D%29_%40Tokyo.jpg"],"a310":["https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Air_Transat_A310_%28C-GTSF%29_%40_LHR%2C_Aug_2009.jpg/500px-Air_Transat_A310_%28C-GTSF%29_%40_LHR%2C_Aug_2009.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Pan_Am_A300_and_A310.jpg/500px-Pan_Am_A300_and_A310.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Lufthansa_and_Swissair_A310-200.jpg/500px-Lufthansa_and_Swissair_A310-200.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Interflug_Airbus_A310-300_Manteufel.jpg/500px-Interflug_Airbus_A310-300_Manteufel.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Biman_Airbus_A310_Lofting-1.jpg/500px-Biman_Airbus_A310_Lofting-1.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Airbus_A310-304%2C_Lufthansa_AN0422291.jpg/500px-Airbus_A310-304%2C_Lufthansa_AN0422291.jpg"],"a318":["https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/F-GUGI_CDG_%2849806325246%29.jpg/1280px-F-GUGI_CDG_%2849806325246%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Avianca_Airbus_A318_%288367792269%29.jpg/1280px-Avianca_Airbus_A318_%288367792269%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/British_Airways_%28G-EUNA%29_Airbus_A318_at_London_City_Airport.jpg/500px-British_Airways_%28G-EUNA%29_Airbus_A318_at_London_City_Airport.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Airbus_A318_of_British_Airways_at_J.F.K._International_Airport_New_York_%28USA%29.jpg/1280px-Airbus_A318_of_British_Airways_at_J.F.K._International_Airport_New_York_%28USA%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Airbus_A318-111%2C_Frontier_Airlines_AN1393354.jpg/500px-Airbus_A318-111%2C_Frontier_Airlines_AN1393354.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/CC-CVU_Airbus_A318_LAN_%288189463273%29.jpg/1280px-CC-CVU_Airbus_A318_LAN_%288189463273%29.jpg"],"a319":["https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/United_Airbus_A319_%2813942617705%29.jpg/1280px-United_Airbus_A319_%2813942617705%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/LH_DLH_Lufthansa_Airlines_Airbus_A319_D-AILK_%2848832870811%29.jpg/1280px-LH_DLH_Lufthansa_Airlines_Airbus_A319_D-AILK_%2848832870811%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Pharmair_Corp_Airbus_A319CJ_Unterspann.jpg/500px-Pharmair_Corp_Airbus_A319CJ_Unterspann.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/A7-CJB_A319-133LR_Qatar_Airways_%285561141766%29.jpg/500px-A7-CJB_A319-133LR_Qatar_Airways_%285561141766%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Airbus_A319-151N%2C_Airbus_Industrie_JP9105933.jpg/500px-Airbus_A319-151N%2C_Airbus_Industrie_JP9105933.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Italian_Air_Force%2C_MM62209%2C_Airbus_A319-115%28CJ%29_%2837176087630%29.jpg/500px-Italian_Air_Force%2C_MM62209%2C_Airbus_A319-115%28CJ%29_%2837176087630%29.jpg"],"a321":["https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Airbus_A321-231%28w%29_%E2%80%98N915US%E2%80%99_American_Airlines_%2828442733186%29.jpg/1280px-Airbus_A321-231%28w%29_%E2%80%98N915US%E2%80%99_American_Airlines_%2828442733186%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Lufthansa.a321-100.d-aire.arp.jpg/1280px-Lufthansa.a321-100.d-aire.arp.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/A321_final_assembly_%289351765668%29.jpg/1280px-A321_final_assembly_%289351765668%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Airbus_A321-...%2C_Lufthansa_AN0620267.jpg/1280px-Airbus_A321-...%2C_Lufthansa_AN0620267.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Airbus_A32X_family_v1.0.png/1280px-Airbus_A32X_family_v1.0.png","https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/N162UW_%2845250787704%29.jpg/500px-N162UW_%2845250787704%29.jpg"],"a340":["https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Frankfurt_Airport_Lufthansa_Airbus_A340-313_D-AIGY_%28DSC02566%29.jpg/1280px-Frankfurt_Airport_Lufthansa_Airbus_A340-313_D-AIGY_%28DSC02566%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/HL7552_Airbus_A330-223_Korean_Air%2C_CS-TQM_Airbus_A340-313X_Strategic_Airlines_%28HiFly%29_and_VH-ZPL_%27Samba_Blue%27_Embraer_190-100IGW_Virgin_Blue_%28Virgin_Australia%29_%286600549415%29.jpg/1280px-thumbnail.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/A340-642_flight_deck.jpg/500px-A340-642_flight_deck.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Airbus_A340-211%2C_Airbus_Industrie_AN0726637.jpg/500px-Airbus_A340-211%2C_Airbus_Industrie_AN0726637.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Lufthansa_A340-600_D-AIHX_on_final_approach_to_Boston_Oct_2024_3.jpg/1280px-Lufthansa_A340-600_D-AIHX_on_final_approach_to_Boston_Oct_2024_3.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/A340-600_clean-wing_bottom_plan-view.jpg/1280px-A340-600_clean-wing_bottom_plan-view.jpg"],"a350":["https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/EGLF_-_Airbus_A350-941_-_F-WZNW.jpg/1280px-EGLF_-_Airbus_A350-941_-_F-WZNW.jpg","https://upload.wikimedia.org/wikipedia/en/thumb/8/83/Initial_Airbus_A350_concept.jpg/500px-Initial_Airbus_A350_concept.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/A350XWB_model_ILA_2008.png/1280px-A350XWB_model_ILA_2008.png","https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/A350xwb_nose_2009B.png/330px-A350xwb_nose_2009B.png","https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Airbus_A350-941_on_the_assembly_line_in_Toulouse.jpg/1280px-Airbus_A350-941_on_the_assembly_line_in_Toulouse.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/A350_First_Flight_-_Low_pass_02.jpg/1280px-A350_First_Flight_-_Low_pass_02.jpg"],"a220":["https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Airbus_A220-300.jpg/1280px-Airbus_A220-300.jpg","https://upload.wikimedia.org/wikipedia/en/thumb/1/18/Bombardier_BRJ-X.jpg/500px-Bombardier_BRJ-X.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Bombardier_CS100_%2826889780191%29.jpg/1280px-Bombardier_CS100_%2826889780191%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Bombardier_CS100_and_CS300_3-view_comparison.jpg/500px-Bombardier_CS100_and_CS300_3-view_comparison.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/CS100-FTV1.jpg/1280px-CS100-FTV1.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/CSeries_AirAsia.jpg/1280px-CSeries_AirAsia.jpg"],"b757":["https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Delta_757-200_N713TW_on_final_approach_to_Boston_Dec_2024_2.jpg/1280px-Delta_757-200_N713TW_on_final_approach_to_Boston_Dec_2024_2.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Boeing_757-200_Farnborough_1982_Fitzgerald.jpg/500px-Boeing_757-200_Farnborough_1982_Fitzgerald.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Transavia_Airlines_Boeing_757-2K2_Wedelstaedt.jpg/500px-Transavia_Airlines_Boeing_757-2K2_Wedelstaedt.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Boeing_757-236_G-BNSF_Air_Europe_Newcastle_Airport.jpg/1280px-Boeing_757-236_G-BNSF_Air_Europe_Newcastle_Airport.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/British_Airways_Boeing_757-200_Marmet.jpg/500px-British_Airways_Boeing_757-200_Marmet.jpg","https://upload.wikimedia.org/wikipedia/en/6/6a/F-22-flying-alongside-the-FTB.jpg"],"b767":["https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Delta_Air_Lines_B767-332_N130DL.jpg/1280px-Delta_Air_Lines_B767-332_N130DL.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Delta_Air_Lines_Boeing_767-232_Farnborough_1982_Fitzgerald.jpg/500px-Delta_Air_Lines_Boeing_767-232_Farnborough_1982_Fitzgerald.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Boeing_767-346ER_%E2%80%98JA615J%E2%80%99_Japan_Airlines_%2832667333977%29.jpg/1280px-Boeing_767-346ER_%E2%80%98JA615J%E2%80%99_Japan_Airlines_%2832667333977%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Boeing_767_over_Mount_Rainier%2C_circa_1980s.jpg/1280px-Boeing_767_over_Mount_Rainier%2C_circa_1980s.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Boeing_767_Everett%2C_Washington_production_view.jpg/1280px-Boeing_767_Everett%2C_Washington_production_view.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/United_Airlines_Boeing_767-222%3B_N602UA%2C_May_1990_%285424568174%29.jpg/1280px-United_Airlines_Boeing_767-222%3B_N602UA%2C_May_1990_%285424568174%29.jpg"],"md11":["https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/McDonnell_Douglas_MD-11P_KLM_PH-KCC.jpg/1280px-McDonnell_Douglas_MD-11P_KLM_PH-KCC.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/MD11_AND_DC10_varig_comparison.jpg/500px-MD11_AND_DC10_varig_comparison.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/McDonnell_Douglas_MD-11%2C_KLM_Royal_Dutch_Airlines_JP6102340.jpg/500px-McDonnell_Douglas_MD-11%2C_KLM_Royal_Dutch_Airlines_JP6102340.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/D-ALCL_%283119122609%29.jpg/1280px-D-ALCL_%283119122609%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Finnair_McDonnell_Douglas_MD-11_%28OH-LGB%29_landing_at_Helsinki-Vantaa_Airport.jpg/1280px-Finnair_McDonnell_Douglas_MD-11_%28OH-LGB%29_landing_at_Helsinki-Vantaa_Airport.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/American_Airlines_MD-11_%286202604363%29.jpg/1280px-American_Airlines_MD-11_%286202604363%29.jpg"],"md80":["https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/MD83_Aircraft_of_TezJet.jpg/1280px-MD83_Aircraft_of_TezJet.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Maeder_Herbert_LBS_SR04-005067_%28cropped%29.jpg/1280px-Maeder_Herbert_LBS_SR04-005067_%28cropped%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/21ay_-_Scandinavian_Airlines_MD-87%3B_OY-KHI%40ZRH%3B22.04.1998_%285134779519%29.jpg/1280px-21ay_-_Scandinavian_Airlines_MD-87%3B_OY-KHI%40ZRH%3B22.04.1998_%285134779519%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Aviaco_MD-88_EC-FIG_ORY_1999-09-11.png/500px-Aviaco_MD-88_EC-FIG_ORY_1999-09-11.png","https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/MD-87_%28N291EA%29.jpg/1280px-MD-87_%28N291EA%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Delta_McDonnell_Douglas_MD-90-30_N908DA_%282933350256%29.jpg/1280px-Delta_McDonnell_Douglas_MD-90-30_N908DA_%282933350256%29.jpg"],"crj2":["https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/N466SW_LAX_%2830314755488%29.jpg/1280px-N466SW_LAX_%2830314755488%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/CRJ-700_Interior_%282406590264%29.jpg/500px-CRJ-700_Interior_%282406590264%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Bombardier_CRJ-100_Lufthansa_D-ACJJ_-_MSN_7298_-_Now_in_UTair_fleet_as_VQ-BGU_%283238726666%29.jpg/500px-Bombardier_CRJ-100_Lufthansa_D-ACJJ_-_MSN_7298_-_Now_in_UTair_fleet_as_VQ-BGU_%283238726666%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/OD-TAL_Canadair_CRJ.100LR_Flight_Deck_%287608261422%29.jpg/1280px-OD-TAL_Canadair_CRJ.100LR_Flight_Deck_%287608261422%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/United_Express_Bombardier_CRJ_200s_at_Denver_International_Airport.jpg/1280px-United_Express_Bombardier_CRJ_200s_at_Denver_International_Airport.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/ParsAir_EP-PAC.jpg/1280px-ParsAir_EP-PAC.jpg"],"crj9":["https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/EC-JTU_%288544702097%29.jpg/500px-EC-JTU_%288544702097%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Bombardier_CL-600-2E25_Regional_Jet_CRJ-1000_NextGen%2C_Brit_Air_AN1967566.jpg/500px-Bombardier_CL-600-2E25_Regional_Jet_CRJ-1000_NextGen%2C_Brit_Air_AN1967566.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Bombardier_CL-600-2E25_Regional_Jet_CRJ-1000_NextGen%2C_Brit_Air_AN1967464.jpg/500px-Bombardier_CL-600-2E25_Regional_Jet_CRJ-1000_NextGen%2C_Brit_Air_AN1967464.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/F-GRZA_%287446799514%29.jpg/500px-F-GRZA_%287446799514%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Canadair_CL-600-2C10_Regional_Jet_CRJ-700%2C_United_Express_%28SkyWest_Airlines%29_AN1385675.jpg/500px-Canadair_CL-600-2C10_Regional_Jet_CRJ-700%2C_United_Express_%28SkyWest_Airlines%29_AN1385675.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Bombardier_CRJ550.png/1280px-Bombardier_CRJ550.png"],"crjx":["https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/EC-JTU_%288544702097%29.jpg/500px-EC-JTU_%288544702097%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Bombardier_CL-600-2E25_Regional_Jet_CRJ-1000_NextGen%2C_Brit_Air_AN1967566.jpg/500px-Bombardier_CL-600-2E25_Regional_Jet_CRJ-1000_NextGen%2C_Brit_Air_AN1967566.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Bombardier_CL-600-2E25_Regional_Jet_CRJ-1000_NextGen%2C_Brit_Air_AN1967464.jpg/500px-Bombardier_CL-600-2E25_Regional_Jet_CRJ-1000_NextGen%2C_Brit_Air_AN1967464.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/F-GRZA_%287446799514%29.jpg/500px-F-GRZA_%287446799514%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Canadair_CL-600-2C10_Regional_Jet_CRJ-700%2C_United_Express_%28SkyWest_Airlines%29_AN1385675.jpg/500px-Canadair_CL-600-2C10_Regional_Jet_CRJ-700%2C_United_Express_%28SkyWest_Airlines%29_AN1385675.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Bombardier_CRJ550.png/1280px-Bombardier_CRJ550.png"],"f100":["https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Fokker_100_%28KLM%29_PH-OFN_%2810676665315%29.jpg/1280px-Fokker_100_%28KLM%29_PH-OFN_%2810676665315%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/PH-MKH_Fokker_100%28prototype%29_Fokker_FAB_SEP88_%2813753505603%29.jpg/1280px-PH-MKH_Fokker_100%28prototype%29_Fokker_FAB_SEP88_%2813753505603%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Fokker6.jpg/1280px-Fokker6.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Overdracht_1e_Fokker-100_aan_Swissair_violist_Jaap_van_Zweden_op_de_trap_van_de%2C_Bestanddeelnr_934-1989.jpg/1280px-Overdracht_1e_Fokker-100_aan_Swissair_violist_Jaap_van_Zweden_op_de_trap_van_de%2C_Bestanddeelnr_934-1989.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Fokker_100_%28F-28-0100%29%2C_American_Airlines_AN0145805.jpg/500px-Fokker_100_%28F-28-0100%29%2C_American_Airlines_AN0145805.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/QantasLink_Fokker_100_VH-NHC_Perth_2019_%2801%29.jpg/1280px-QantasLink_Fokker_100_VH-NHC_Perth_2019_%2801%29.jpg"],"il96":["https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/CU-T1250%40PEK_%2820181107114529%29.jpg/1280px-CU-T1250%40PEK_%2820181107114529%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Ilyushin_IL-96-300%2C_Aeroflot_JP6346948.jpg/500px-Ilyushin_IL-96-300%2C_Aeroflot_JP6346948.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/PS-90A.jpg/500px-PS-90A.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Aeroflot_Ilyushin_Il-96-300_Petrov.jpg/500px-Aeroflot_Ilyushin_Il-96-300_Petrov.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Rossiya_Ilyushin_Il-96_RA-96012.jpg/500px-Rossiya_Ilyushin_Il-96_RA-96012.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Polet_Ilyushin_Il-96-400T_at_MEL_Nazarinia.jpg/500px-Polet_Ilyushin_Il-96-400T_at_MEL_Nazarinia.jpg"],"beluga":["https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Hamburg-Finkenwerder_Airport_Airbus_Transport_International_Airbus_A300B4-608ST_F-GSTD_%28DSC09656%29.jpg/1280px-Hamburg-Finkenwerder_Airport_Airbus_Transport_International_Airbus_A300B4-608ST_F-GSTD_%28DSC09656%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Aero_Spacelines_377SGT_Super_Guppy_Turbine%2C_Airbus_Skylink_AN0586290.jpg/1280px-Aero_Spacelines_377SGT_Super_Guppy_Turbine%2C_Airbus_Skylink_AN0586290.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/DSC_3913-F-GSTD_%2810386768453%29.jpg/1280px-DSC_3913-F-GSTD_%2810386768453%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Airbus_Beluga_-_unloading_Columbus_at_KSC.jpg/1280px-Airbus_Beluga_-_unloading_Columbus_at_KSC.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Airbus_%28A300-600ST%29_Beluga_unloading_Columbus.jpg/1280px-Airbus_%28A300-600ST%29_Beluga_unloading_Columbus.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Cargo_bay_A300-600ST_Beluga.jpg/1280px-Cargo_bay_A300-600ST_Beluga.jpg"],"belugaxl":["https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Hamburg-Finkenwerder_Airport_Airbus_Transport_International_Airbus_A330-743L_Beluga_XL_F-GXLH_%28DSC09365%29.jpg/1280px-Hamburg-Finkenwerder_Airport_Airbus_Transport_International_Airbus_A330-743L_Beluga_XL_F-GXLH_%28DSC09365%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/DSC_3913-F-GSTD_%2810386768453%29.jpg/1280px-DSC_3913-F-GSTD_%2810386768453%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/F-WBXL_-_Airbus_A330-743L_Beluga_XL_%2848928991596%29.jpg/1280px-F-WBXL_-_Airbus_A330-743L_Beluga_XL_%2848928991596%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Airbus_A330-743L_Beluga_XL_F-WBXL_5D4_8634_%2852256763679%29.jpg/1280px-Airbus_A330-743L_Beluga_XL_F-WBXL_5D4_8634_%2852256763679%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Airbus_A330-743L_Beluga_XL_F-WBXL_5D4_8639_%2852256763119%29.jpg/1280px-Airbus_A330-743L_Beluga_XL_F-WBXL_5D4_8639_%2852256763119%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/AirTanker_Services_white_unliveried_Airbus_A330-243%2C_registration_G-VYGM%2C_operating_on_lease_for_Thomas_Cook_Airlines%2C_departing_Manchester_Airport_%28EGCC%29%2C_9_April_2019.jpg/1280px-thumbnail.jpg"],"an225":["https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Antonov_Design_Bureau_Antonov_An-225_Mriya_at_Leipzig_Halle_%28EDDP-LEJ%29.jpg/1280px-Antonov_Design_Bureau_Antonov_An-225_Mriya_at_Leipzig_Halle_%28EDDP-LEJ%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Antonov_An-225_with_Soviet_space_shuttle_Buran_on_top.jpeg/1280px-Antonov_An-225_with_Soviet_space_shuttle_Buran_on_top.jpeg","https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Antonov_An-225_with_Buran_at_Le_Bourget_1989_Manteufel.jpg/500px-Antonov_An-225_with_Buran_at_Le_Bourget_1989_Manteufel.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Antonov_An-225_at_Farnborough_1990_airshow_%282%29.jpg/500px-Antonov_An-225_at_Farnborough_1990_airshow_%282%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/ILA_2018%2C_Sch%C3%B6nefeld_%281X7A5450%29.jpg/1280px-ILA_2018%2C_Sch%C3%B6nefeld_%281X7A5450%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Antonov-225_main_landing_gear_2.jpg/500px-Antonov-225_main_landing_gear_2.jpg"],"atr72":["https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/F-WWEZ_%28948%29_ATR.72-212A%28500%29_FlyFireFly_TLS_30AUG11_%286097869500%29_%28cropped%29.jpg/1280px-F-WWEZ_%28948%29_ATR.72-212A%28500%29_FlyFireFly_TLS_30AUG11_%286097869500%29_%28cropped%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Finnair_ATR-72_OH-KRL_at_EFHK_20030803.jpg/500px-Finnair_ATR-72_OH-KRL_at_EFHK_20030803.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/ATR_72-600_-_50505204912.jpg/1280px-ATR_72-600_-_50505204912.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/AZU_AT72_F-WWEL%211195_3nov14_LFBO-1.jpg/1280px-AZU_AT72_F-WWEL%211195_3nov14_LFBO-1.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/AirSerbia_ATR_72-600_fleet.jpg/500px-AirSerbia_ATR_72-600_fleet.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Pratt_%26_Whitney_Canada_PW123_retouched.jpg/1280px-Pratt_%26_Whitney_Canada_PW123_retouched.jpg"],"b727":["https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/B-727_Iberia_%28cropped%29.jpg/1280px-B-727_Iberia_%28cropped%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Black_and_white_image_of_Boeing_727_production.jpg/1280px-Black_and_white_image_of_Boeing_727_production.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Boeing_727_donation_22_%2819744962922%29.jpg/1280px-Boeing_727_donation_22_%2819744962922%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/B727_Flight_Engineer%27s_Station_%287296917410%29.jpg/1280px-B727_Flight_Engineer%27s_Station_%287296917410%29.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/S-duct-Boeing-727.jpg/1280px-S-duct-Boeing-727.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Northwest_Boeing_727_airstair_%281975%29.jpg/500px-Northwest_Boeing_727_airstair_%281975%29.jpg"]};
+
+// ── Wikipedia photo pool (5+ fotos por avión via media-list API) ──
+// Cache estructura: photoPoolCache[id] = [url1, url2, ...]. Cada ronda
+// elegimos una random distinta (sin repetir hasta agotar).
+const photoPoolCache = {};
+const photoUsedPerPlane = {}; // {id: Set<url>} para no repetir en la sesión
+
+// Filtros para excluir diagramas/SVG/logos y quedarnos con fotos reales.
+function isLikelyAircraftPhoto(srcUrl, title) {
+  const u = (srcUrl || '').toLowerCase();
+  const t = (title || '').toLowerCase();
+  if (u.endsWith('.svg') || u.includes('.svg/')) return false; // diagramas
+  if (u.includes('logo')) return false;
+  if (u.includes('seat') || u.includes('cabin_interior')) return false;
+  if (u.includes('cockpit')) return false;
+  if (u.includes('flag_of') || u.includes('coat_of_arms')) return false;
+  if (t.includes('diagram') || t.includes('drawing') || t.includes('plan_view')) return false;
+  if (t.includes('logo')) return false;
+  if (t.includes('seatmap') || t.includes('seat_map')) return false;
+  if (t.includes('cockpit') || t.includes('cabin')) return false;
+  return true;
+}
+
+async function fetchMediaListForSlug(slug, lang) {
+  try {
+    const r = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/media-list/${encodeURIComponent(slug)}`);
+    if (!r.ok) return [];
+    const d = await r.json();
+    const items = d.items || [];
+    const urls = [];
+    for (const it of items) {
+      if (it.type !== 'image') continue;
+      const srcset = it.srcset || [];
+      const best = srcset[srcset.length - 1] || srcset[0];
+      if (!best?.src) continue;
+      // Build absolute URL (Wikipedia returns //upload.wikimedia.org/...)
+      const u = best.src.startsWith('//') ? 'https:' + best.src : best.src;
+      // Upgrade size in path if pattern matches /NNNpx-
+      const big = u.replace(/\/\d+px-/, '/800px-');
+      if (isLikelyAircraftPhoto(big, it.title)) urls.push(big);
+    }
+    return urls;
+  } catch { return []; }
+}
+
+async function buildPhotoPool(plane) {
+  if (photoPoolCache[plane.id]) return photoPoolCache[plane.id];
+  // PRIMERO: usar URLs bakeadas si están disponibles (sin fetch al WebView)
+  if (typeof BAKED_PHOTOS !== 'undefined' && BAKED_PHOTOS[plane.id] && BAKED_PHOTOS[plane.id].length > 0) {
+    photoPoolCache[plane.id] = [...BAKED_PHOTOS[plane.id]];
+    return photoPoolCache[plane.id];
+  }
+  const collected = [];
+  for (const slug of plane.wikiSlugs) {
+    for (const lang of ['en', 'es']) {
+      const urls = await fetchMediaListForSlug(slug, lang);
+      for (const u of urls) {
+        if (!collected.includes(u)) collected.push(u);
+      }
+      if (collected.length >= 5) break;
+    }
+    if (collected.length >= 5) break;
+  }
+  // Fallback: si no encontramos, intentar summary endpoint
+  if (collected.length === 0) {
+    for (const slug of plane.wikiSlugs) {
+      for (const lang of ['en','es']) {
+        try {
+          const r = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(slug)}`);
+          if (!r.ok) continue;
+          const d = await r.json();
+          const url = d.originalimage?.source || d.thumbnail?.source;
+          if (url) {
+            const big = url.replace(/\/\d+px-/, '/800px-');
+            if (!collected.includes(big)) collected.push(big);
+          }
+        } catch {}
+      }
+    }
+  }
+  photoPoolCache[plane.id] = collected;
+  return collected;
+}
+
+async function getPhoto(plane) {
+  const pool = await buildPhotoPool(plane);
+  if (pool.length === 0) return { url: null, credit: null };
+  if (!photoUsedPerPlane[plane.id]) photoUsedPerPlane[plane.id] = new Set();
+  // Si todas usadas, reset
+  if (photoUsedPerPlane[plane.id].size >= pool.length) photoUsedPerPlane[plane.id].clear();
+  const avail = pool.filter(u => !photoUsedPerPlane[plane.id].has(u));
+  const picked = avail[Math.floor(Math.random() * avail.length)];
+  photoUsedPerPlane[plane.id].add(picked);
+  return { url: picked, credit: 'Wikipédia · Commons' };
+}
+
+// ── DOM ───────────────────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+const modeBadge = $('modeBadge');
+
+document.querySelectorAll('.levelCard').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('.levelCard').forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    state.level = c.dataset.level;
+  });
+});
+document.querySelectorAll('.modePill').forEach(p => {
+  p.addEventListener('click', () => {
+    document.querySelectorAll('.modePill').forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+    state.mode = p.dataset.mode;
+  });
+});
+$('startBtn').addEventListener('click', startGame);
+$('quitBtn').addEventListener('click', () => showScreen('intro'));
+$('nextBtn').addEventListener('click', advance);
+$('againBtn').addEventListener('click', () => showScreen('intro'));
+
+function showScreen(name) {
+  ['intro','game','result'].forEach(s => $(s).style.display = s === name ? 'block' : 'none');
+  modeBadge.textContent = name.toUpperCase();
+}
+
+// Tier enforcement: si window.ATCO_TIER === 'free', limitar a easy + 5 preguntas + solo modelo.
+const __TIER = (typeof window !== 'undefined' && window.ATCO_TIER) || 'premium';
+const FREE_MAX_ROUNDS = 5;
+
+function applyTierLock() {
+  if (__TIER !== 'free') return;
+  // Forzar easy + solo modelo.
+  state.level = 'easy';
+  state.mode = 'model';
+  document.querySelectorAll('.levelCard').forEach(c => {
+    if (c.dataset.level === 'easy') c.classList.add('active');
+    else {
+      c.classList.remove('active');
+      c.style.opacity = '0.35';
+      c.style.pointerEvents = 'none';
+      const lock = document.createElement('div');
+      lock.style.cssText = 'color:#fbbf24;font-size:10px;font-weight:800;margin-top:6px;';
+      lock.textContent = '🔒 Premium';
+      c.appendChild(lock);
+    }
+  });
+  document.querySelectorAll('.modePill').forEach(p => {
+    if (p.dataset.mode === 'model') p.classList.add('active');
+    else {
+      p.classList.remove('active');
+      p.style.opacity = '0.35';
+      p.style.pointerEvents = 'none';
+    }
+  });
+  // Banner free
+  const intro = document.getElementById('intro');
+  if (intro && !document.getElementById('freeBadge')) {
+    const b = document.createElement('div');
+    b.id = 'freeBadge';
+    b.style.cssText = 'margin:0 0 14px 0;padding:10px 12px;border:2px solid #fbbf24;background:#fbbf2422;color:#fbbf24;font-weight:800;text-align:center;border-radius:8px;font-size:13px;';
+    b.textContent = '⚡ GRATUIT : niveau facile · 5 questions · modèle seul. Premium pour plus.';
+    intro.insertBefore(b, intro.firstChild);
+  }
+}
+// Diferir hasta que el DOM esté listo (el script va al final del body pero por si acaso).
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyTierLock);
+else applyTierLock();
+
+function startGame() {
+  applyTierLock();
+  state.pool = poolForLevel(state.level);
+  if (__TIER === 'free') {
+    // Mezclar y recortar a 5 para que el juego acabe naturalmente.
+    for (let i = state.pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [state.pool[i], state.pool[j]] = [state.pool[j], state.pool[i]];
+    }
+    state.pool = state.pool.slice(0, FREE_MAX_ROUNDS);
+  }
+  state.round = 0;
+  state.score = 0;
+  state.played = [];
+  state.totalSubQs = state.mode === 'all' ? 30 : (__TIER === 'free' ? FREE_MAX_ROUNDS : 10);
+  showScreen('game');
+  nextRound();
+}
+
+function pickPlane() {
+  const avail = state.pool.filter(p => !state.played.includes(p.id));
+  if (avail.length === 0) return null;
+  return avail[Math.floor(Math.random() * avail.length)];
+}
+
+async function nextRound() {
+  state.round++;
+  state.answered = false;
+  $('hdrRound').textContent = state.round + '/' + (state.pool ? state.pool.length : 10);
+  $('hdrScore').textContent = state.score;
+  const plane = pickPlane();
+  if (!plane) { showResult(); return; }
+  state.currentPlane = plane;
+  state.played.push(plane.id);
+  state.subQueue = state.mode === 'all' ? ['model','wtc','env'] : ['model'];
+  state.subIdx = 0;
+  $('infoCardWrap').innerHTML = '';
+  $('feedback').textContent = '';
+  $('feedback').className = 'feedback';
+  $('nextBtn').style.display = 'none';
+
+  // load photo
+  $('photoLoading').style.display = 'block';
+  $('photoLoading').textContent = 'Chargement de la photo…';
+  $('photo').style.display = 'none';
+  $('attribution').textContent = '';
+  renderSubQuestion();
+  const photo = await getPhoto(plane);
+  if (state.currentPlane !== plane) return;
+  if (photo.url) {
+    const bakedCount = (typeof BAKED_PHOTOS !== 'undefined' && BAKED_PHOTOS[plane.id]) ? BAKED_PHOTOS[plane.id].length : 0;
+    $('photo').onerror = (e) => {
+      $('photoLoading').innerHTML = '⚠ ERROR carga<br/><small style="font-size:8px;word-break:break-all">' + (photo.url || 'null').slice(-90) + '</small><br/><small>baked:' + bakedCount + '</small>';
+      $('photoLoading').style.display = 'block';
+      $('photo').style.display = 'none';
+    };
+    $('photo').onload = () => { $('photoLoading').style.display = 'none'; $('photo').style.display = 'block'; };
+    $('photo').src = photo.url;
+    $('attribution').textContent = photo.credit;
+  } else {
+    const bakedExists = typeof BAKED_PHOTOS !== 'undefined';
+    const bakedForPlane = bakedExists && BAKED_PHOTOS[plane.id] ? BAKED_PHOTOS[plane.id].length : 0;
+    $('photoLoading').textContent = '⚠ Pas d’URL · BAKED def :' + bakedExists + ' planeId:' + plane.id + ' count:' + bakedForPlane;
+  }
+}
+
+function renderSubQuestion() {
+  const sub = state.subQueue[state.subIdx];
+  const plane = state.currentPlane;
+  // Sub-question indicator
+  if (state.subQueue.length > 1) {
+    $('subQIndicator').textContent = `· étape ${state.subIdx+1}/${state.subQueue.length}`;
+  } else {
+    $('subQIndicator').textContent = '';
+  }
+  let q, opts, correct, labelMap = null;
+  if (sub === 'model') {
+    q = 'Quel est ce modèle ?';
+    correct = plane.name;
+    const others = state.pool.filter(p => p.id !== plane.id).map(p => p.name);
+    shuffle(others);
+    opts = [correct, ...others.slice(0, 3)];
+    shuffle(opts);
+  } else if (sub === 'wtc') {
+    q = 'Quelle catégorie WTC (turbulence de sillage) ?';
+    correct = plane.wtc;
+    opts = ['L','M','H','J'];
+    labelMap = WTC_LABELS;
+  } else {
+    q = 'Quelle catégorie d’Envergure (OACI) ?';
+    correct = plane.env;
+    opts = ['A','B','C','D','E','F'];
+    labelMap = ENV_LABELS;
+  }
+  $('question').textContent = q;
+  const optsWrap = $('options');
+  optsWrap.innerHTML = '';
+  optsWrap.className = 'options' + (labelMap === WTC_LABELS || labelMap === ENV_LABELS ? '' : '');
+  opts.forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'option';
+    b.textContent = labelMap ? labelMap[o] : o;
+    b.dataset.value = o;
+    b.addEventListener('click', () => choose(b, o, correct, labelMap));
+    optsWrap.appendChild(b);
+  });
+}
+
+function choose(btn, value, correctValue, labelMap) {
+  if (state.answered) return;
+  state.answered = true;
+  const ok = value === correctValue;
+  document.querySelectorAll('.option').forEach(b => {
+    b.classList.add('disabled');
+    if (b.dataset.value === correctValue) b.classList.add('correct');
+    else if (b === btn) b.classList.add('wrong');
+  });
+  if (ok) {
+    state.score++;
+    $('feedback').textContent = '✓ Correct';
+    $('feedback').className = 'feedback good';
+  } else {
+    const correctLabel = labelMap ? labelMap[correctValue] : correctValue;
+    $('feedback').textContent = '✗ Era: ' + correctLabel;
+    $('feedback').className = 'feedback bad';
+  }
+  $('hdrScore').textContent = state.score;
+
+  // Si es la ÚLTIMA sub-pregunta de la ronda → mostrar tarjeta de información completa
+  if (state.subIdx === state.subQueue.length - 1) {
+    showInfoCard();
+  }
+  $('nextBtn').style.display = 'block';
+  $('nextBtn').textContent = (state.subIdx < state.subQueue.length - 1)
+    ? 'Question suivante →'
+    : (state.round >= 10 ? 'Voir les résultats' : 'Manche suivante →');
+}
+
+function showInfoCard() {
+  const p = state.currentPlane;
+  const html = `
+    <div class="infoCard">
+      <h4>🔍 COMMENT LE RECONNAÎTRE</h4>
+      <div class="name">${p.name}</div>
+      <div class="tags">
+        <span class="tag">WTC : <b>${WTC_LABELS[p.wtc]}</b></span>
+        <span class="tag">Envergure : <b>${ENV_LABELS[p.env]}</b></span>
+      </div>
+      <ul>${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
+    </div>
+  `;
+  $('infoCardWrap').innerHTML = html;
+}
+
+function advance() {
+  $('feedback').textContent = '';
+  $('feedback').className = 'feedback';
+  $('nextBtn').style.display = 'none';
+  if (state.subIdx < state.subQueue.length - 1) {
+    state.subIdx++;
+    state.answered = false;
+    renderSubQuestion();
+  } else {
+    if (state.round >= 10) { showResult(); return; }
+    nextRound();
+  }
+}
+
+function showResult() {
+  $('finalScore').textContent = state.score;
+  $('finalScoreLabel').textContent = `bonnes réponses sur ${state.totalSubQs}`;
+  $('finalStats').textContent = `Niveau ${state.level} · Mode ${state.mode === 'all' ? 'Modèle + WTC + Envergure' : 'Modèle seul'}`;
+  showScreen('result');
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+}
+
+showScreen('intro');
+</script>
+</body>
+</html>
