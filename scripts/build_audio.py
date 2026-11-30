@@ -44,7 +44,7 @@ HEAD = '''<!DOCTYPE html>
   <nav class="topnav"><a href="/" class="brand">aristotl<i>.es</i></a><div class="navlinks"><a href="/books/languages.html">Les livres</a></div></nav>
   <div class="meander"></div>
 '''
-def page(key, cfg, lessons):
+def page(key, cfg, lessons, full=False, out=None):
     body = (f'<header class="ahero"><img src="/books/covers/{cfg["cover"]}" alt="{E(cfg["title"])}" width="200" />'
             f'<div><p class="eyebrow">Audios gratuits · {E(cfg["tome"])}</p><h1 style="font-size:clamp(36px,6vw,60px)">{E(cfg["title"])}</h1>'
             '<p class="muted" style="margin:0">Chaque personnage a sa propre voix. Écoute la leçon, mets en pause après chaque réplique et répète à voix haute.</p></div></header>'
@@ -54,19 +54,28 @@ def page(key, cfg, lessons):
         body += (f'<div class="lesson" id="l{L["lesson"]:02d}"><p class="eyebrow">Leçon {L["lesson"]} · Lesson {L["lesson"]}</p><h2 style="font-size:clamp(30px,4.5vw,44px)">{E(L["title"])} <em style="font-size:.6em">{E(L.get("title_fr", ""))}</em></h2>'
                  f'<audio controls preload="none" src="/books/audio/{cfg["slug"]}/{audio}"></audio>'
                  f'<div class="script">' + (f'<p class="intro">{E(L["intro"])}</p>' if L.get('intro') else '') + lines + '</div></div>')
+    if not full:
+        body += ('<div class="tip" style="margin-top:30px"><b>Tu as le livre ?</b> Les audios des 70 leçons sont inclus : scanne le QR code de la page 2 '
+                 'et tu les auras tous, chaque personnage avec sa voix.</div>')
     rev = f'https://www.amazon.fr/review/create-review?asin={cfg["asin"]}'
     body += (f'<div class="review"><h3>Le livre vous plaît ?</h3><p class="muted" style="margin:0 0 16px">Un petit avis sur Amazon aide énormément : c\'est grâce aux avis que d\'autres familles découvrent la méthode.</p>'
              f'<div class="actions"><a class="btn" href="{rev}" target="_blank" rel="noopener">Laisser un avis sur Amazon →</a>'
              f'<a class="btn ghost" href="https://www.amazon.fr/dp/{cfg["asin"]}" target="_blank" rel="noopener">Voir le livre</a></div></div>')
     foot = '<footer><p><a href="/">La méthode</a> · <a href="/books/">Tous les livres</a></p></footer>\n</div>\n</body>\n</html>\n'
-    open(os.path.join(ROOT, 'books', 'audio', cfg['slug'] + '.html'), 'w').write(HEAD.format(**cfg) + body + foot)
+    html_ = HEAD.format(**cfg) + body + foot
+    if full: html_ = html_.replace('<meta name="theme-color"', '<meta name="robots" content="noindex, nofollow" />\n<meta name="theme-color"').replace(f'<link rel="canonical" href="https://aristotl.es/books/audio/{cfg["slug"]}.html" />', '')
+    open(out or os.path.join(ROOT, 'books', 'audio', cfg['slug'] + '.html'), 'w').write(html_)
 os.makedirs(os.path.join(ROOT, 'books', 'audio'), exist_ok=True)
+TOKENS = json.load(open(os.path.join(ROOT, 'books', 'audio', 'lectores.json')))
 for key, cfg in BOOKS.items():
     les = []
     for m4a in sorted(glob.glob(os.path.join(SRC, 'audios', key + '_L*.m4a'))):
         k = os.path.basename(m4a)[:-4]; n = int(k.split('_L')[1])
-        if n > 3: continue                                   # solo las 3 primeras son gratis
         d = os.path.join(ROOT, 'books', 'audio', cfg['slug']); os.makedirs(d, exist_ok=True)
         shutil.copy2(m4a, os.path.join(d, f'L{n:02d}.m4a'))
         les.append((json.load(open(os.path.join(SRC, 'textos', k + '.json'))), f'L{n:02d}.m4a'))
-    if les: page(key, cfg, les); print(cfg['slug'], [x[1] for x in les])
+    if les: page(key, cfg, [x for x in les if int(x[1][1:3]) <= 3]); print(cfg['slug'], [x[1] for x in les if int(x[1][1:3]) <= 3])
+    tok = TOKENS.get(key)
+    if tok and les:
+        d = os.path.join(ROOT, 'audio', tok); os.makedirs(d, exist_ok=True)
+        page(key, cfg, les, full=True, out=os.path.join(d, 'index.html')); print('  lectores →', f'aristotl.es/audio/{tok}/', len(les), 'lecciones')
