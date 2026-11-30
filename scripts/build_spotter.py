@@ -77,4 +77,9 @@ page = HEAD.format(lang='en', title='Spotter', desc='', robots='<meta name="robo
 document.getElementById('h').textContent=t.h;document.getElementById('p').textContent=t.p;var w=document.getElementById('wa');w.textContent=t.btn;
 w.href='https://wa.me/{WA}?text='+encodeURIComponent(t.wa.replace('{{apt}}',A[a]||a||'?').replace('{{iata}}',a||'?'));setTimeout(function(){{location.href=w.href;}},700);}})();</script>''' + FOOT
 write(os.path.join(ROOT, 'spotter.html'), page)
+# direcciones cortas impresas en los libros: /s/<IATA>/ → misma página con idioma y aeropuerto fijados
+for l, gs in GUIDES.items():
+    for g in gs:
+        short = page.replace("var q=new URLSearchParams(location.search),l=(q.get('l')||'en').toLowerCase(),a=(q.get('a')||'').toUpperCase();", f"var l='{l}',a='{g['iata']}';")
+        write(os.path.join(ROOT, 's', g['iata'], 'index.html'), short)
 print('token lectores:', TOKEN, '· guías por idioma:', {l: [g['iata'] for g in v] for l, v in GUIDES.items()})

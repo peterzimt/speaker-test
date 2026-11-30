@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /audio/
 Disallow: /spot/
+Disallow: /s/
 
 Sitemap: https://aristotl.es/sitemap.xml
