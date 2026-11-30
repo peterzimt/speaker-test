@@ -1,86 +1,477 @@
 {
-  "languages": [
-    {"name": "Ainhoa’s Secret Diary", "native": "Le journal secret d'Ainhoa", "lang": "French → English · ages 10–13", "store": "fr",
-     "blurb": "A real English course told as an 11-year-old’s secret diary: 70 fifteen-minute lessons per volume, dialogues in English with the French opposite, grammar notes, corrected exercises and a weekly review.",
-     "extras": ["audio", "sample"],
-     "books": [
-       {"t": "Tome 1 · 6e (A1): Opération Excursion", "f": {"Paperback": "B0HSLK9DHP"}},
-       {"t": "Tome 2 · 5e (A2)", "f": {"Paperback": "B0HT8KJSJK"}}]},
-    {"name": "Sacha’s Battle Notebook", "native": "Le carnet de combat de Sacha", "lang": "French → English · ages 10–13", "store": "fr",
-     "blurb": "The same school year seen by Ainhoa’s twin brother: the same method, his own story, his own lockers, friends and very small anger problems.",
-     "extras": ["audio", "sample"],
-     "books": [
-       {"t": "Tome 1 · 6e (A1)", "f": {"Paperback": "B0HSLBZHVK"}},
-       {"t": "Tome 2 · 5e (A2)", "f": {"Paperback": "B0HTB4M713"}}]}
-  ],
-  "aviation": [
-    {"name": "Recognising Airliners · the spotter’s visual guide", "native": "", "lang": "One edition per airport, in the local language", "store": "",
-     "blurb": "How to tell an A320 from a 737 at a glance: engines, wings, tail and nose, then the airlines and the best spotting places of each airport.",
-     "extras": [],
-     "books": [
-       {"t": "Madrid-Barajas (Spanish)", "store": "es", "f": {"Paperback": "B0HP983L1W", "Hardcover": "B0HPPNTDVG", "Kindle": "B0HP89BJH9"}},
-       {"t": "Paris-Orly (French)", "store": "fr", "f": {"Paperback": "B0HP8K7LQJ", "Hardcover": "B0HPPG4C5N", "Kindle": "B0HP87HJXK"}},
-       {"t": "London Heathrow (English)", "store": "co.uk", "f": {"Hardcover": "B0HQ3J1YM2"}},
-       {"t": "Manchester (English)", "store": "co.uk", "f": {"Hardcover": "B0HRS6LT8S"}},
-       {"t": "New York JFK & Newark (English)", "store": "com", "f": {"Hardcover": "B0HPZTC77F", "Kindle": "B0HPZ9FN4K"}},
-       {"t": "Los Angeles LAX (English)", "store": "com", "f": {"Hardcover": "B0HRSGXVBK"}},
-       {"t": "Amsterdam Schiphol (Dutch)", "store": "nl", "f": {"Hardcover": "B0HSLHG37W"}},
-       {"t": "Frankfurt (German)", "store": "de", "f": {"Hardcover": "B0HQX31Z34"}},
-       {"t": "Rome Fiumicino (Italian)", "store": "it", "f": {"Hardcover": "B0HQWXFZWV"}},
-       {"t": "Lisbon (Portuguese)", "store": "es", "f": {"Hardcover": "B0HSLJWP65"}},
-       {"t": "Rio de Janeiro Galeão (Portuguese)", "store": "com", "f": {"Hardcover": "B0HTB95ZZ5"}},
-       {"t": "Montréal (French)", "store": "ca", "f": {"Hardcover": "B0HT8X82MX"}},
-       {"t": "Tokyo Haneda (Japanese)", "store": "co.jp", "f": {"Kindle": "B0HPZG6V6T"}}]},
-    {"name": "Alfa, Bravo, Décollage !", "native": "", "lang": "French · picture book", "store": "fr",
-     "blurb": "The aviation alphabet for little pilots.",
-     "extras": [],
-     "books": [{"t": "L'abécédaire des petits pilotes", "f": {"Paperback": "B0HQXM7YC1"}}]},
-    {"name": "Aviation English", "native": "", "lang": "English · for controllers and pilots", "store": "es",
-     "blurb": "For the ICAO English test and the ENAIRE controller exam: C1–C2 preparation, and the picture-description task broken into five layers.",
-     "extras": ["supplement"],
-     "books": [
-       {"t": "ATCO English: C1–C2 preparation", "f": {"Paperback": "B0HK3YYLR9", "Hardcover": "B0HK7WWP5K"}, "supp": "https://www.atco.academy/suplemento?libro=english"},
-       {"t": "Picture This: describe any aviation photograph like a Level 6", "f": {"Paperback": "B0HK41DZ6B", "Kindle": "B0HK38GRVL"}, "supp": "https://www.atco.academy/suplemento?libro=picture"}]}
-  ],
-  "aptitude": [
-    {"name": "Psicotécnicos ENAIRE", "native": "", "lang": "Spanish · air traffic controller selection", "store": "es", "site": "https://www.atco.academy",
-     "blurb": "The method, the training and the exams for the ENAIRE aptitude test, in three books.",
-     "extras": ["supplement"],
-     "books": [
-       {"t": "1 · El método", "f": {"Paperback": "B0HKFW2YV7"}, "supp": "https://www.atco.academy/suplemento?libro=psico1"},
-       {"t": "2 · Entrenamiento", "f": {"Paperback": "B0HKFYSCHH"}, "supp": "https://www.atco.academy/suplemento?libro=psico2"},
-       {"t": "3 · Exámenes", "f": {"Paperback": "B0HLD4PDR5"}, "supp": "https://www.atco.academy/suplemento?libro=psico3"}]},
-    {"name": "Psicotécnicos Policía Nacional", "native": "", "lang": "Spanish · National Police, Escala Básica", "store": "es", "site": "https://policia.academy",
-     "blurb": "24 question types explained, 1,500+ exercises by level and full timed exams in the current format.",
-     "extras": ["supplement"],
-     "books": [
-       {"t": "1 · El método", "f": {"Paperback": "B0HMP6YNGY"}, "supp": "https://policia.academy/suplemento?libro=pn1"},
-       {"t": "2 · Entrenamiento", "f": {"Paperback": "B0HMNYKFYT"}, "supp": "https://policia.academy/suplemento?libro=pn2"},
-       {"t": "3 · Exámenes", "f": {"Paperback": "B0HNGPM8VG"}, "supp": "https://policia.academy/suplemento?libro=pn3"}]},
-    {"name": "Psicotécnicos Guardia Civil", "native": "", "lang": "Spanish · Guardia Civil", "store": "es",
-     "blurb": "Intellectual aptitude tests for Cabos y Guardias, step by step.",
-     "extras": [], "books": [{"t": "1 · El método", "f": {"Paperback": "B0HNH62JGJ"}}]},
-    {"name": "Psicotécnicos Auxiliar Administrativo del Estado", "native": "", "lang": "Spanish · civil service", "store": "es",
-     "blurb": "Data tables, calculation, series and coding for the INAP exam.",
-     "extras": [],
-     "books": [{"t": "El método", "f": {"Paperback": "B0HQX4M9TT"}}, {"t": "Entrenamiento", "f": {"Paperback": "B0HRS8NXFQ"}}, {"t": "Exámenes", "f": {"Paperback": "B0HRSDJJCM"}}]},
-    {"name": "Psychometric Tests for People Who Hate Psychometric Tests", "native": "", "lang": "English", "store": "com",
-     "blurb": "The method, the drills and 38 full timed papers.",
-     "extras": [],
-     "books": [{"t": "Book 1 · The Method", "f": {"Paperback": "B0HLXJ7G6R"}}, {"t": "Book 2 · The Drills", "f": {"Paperback": "B0HKJKVX6C"}}, {"t": "Book 3 · The Boss Fights", "f": {"Paperback": "B0HLLDXX2Q"}}]},
-    {"name": "Eignungstests für Leute, die Eignungstests hassen", "native": "", "lang": "German", "store": "de",
-     "blurb": "Die Methode, das Training und die Prüfungen.",
-     "extras": [],
-     "books": [{"t": "Band 1 · Die Methode", "f": {"Paperback": "B0HKKCRXY5"}}, {"t": "Band 2 · Das Training", "f": {"Paperback": "B0HLXN6XCR"}}, {"t": "Band 3 · Die Prüfungen", "f": {"Paperback": "B0HLYZBXHD"}}]},
-    {"name": "Tests psychotechniques pour ceux qui détestent les tests psychotechniques", "native": "", "lang": "French", "store": "fr",
-     "blurb": "La méthode, l'entraînement et les examens.",
-     "extras": [],
-     "books": [{"t": "Livre 1 · La méthode", "f": {"Paperback": "B0HKK9PW82"}}, {"t": "Livre 2 · L'entraînement", "f": {"Paperback": "B0HKL3NJ8P"}}, {"t": "Livre 3 · Les examens", "f": {"Paperback": "B0HKMR5CBH"}}]},
-    {"name": "Logique & Calcul TAGE MAGE et Score IAE-Message", "native": "", "lang": "French · business schools", "store": "fr",
-     "blurb": "Calculation, minimal conditions and logic explained step by step, with 335 corrected questions.",
-     "extras": [], "books": [{"t": "2027 · La méthode", "f": {"Paperback": "B0HPZCWF8P"}}]},
-    {"name": "Test psicoattitudinali e logica", "native": "", "lang": "Italian · Carabinieri, Polizia, GdF, VFI", "store": "it",
-     "blurb": "Tutte le tipologie passo per passo.",
-     "extras": [], "books": [{"t": "2027 · Il metodo", "f": {"Paperback": "B0HPZHKYPD"}}]}
-  ]
+ "languages": [
+  {
+   "name": "Ainhoa’s Secret Diary",
+   "native": "Le journal secret d'Ainhoa",
+   "lang": "French → English · ages 10–13",
+   "store": "fr",
+   "blurb": "A real English course told as an 11-year-old’s secret diary: 70 fifteen-minute lessons per volume, dialogues in English with the French opposite, grammar notes, corrected exercises and a weekly review.",
+   "extras": [
+    "audio",
+    "sample"
+   ],
+   "books": [
+    {
+     "t": "Tome 1 · 6e (A1): Opération Excursion",
+     "f": {
+      "Paperback": "B0HSLK9DHP"
+     },
+     "cover": "ainhoa-1.jpg"
+    },
+    {
+     "t": "Tome 2 · 5e (A2)",
+     "f": {
+      "Paperback": "B0HT8KJSJK"
+     },
+     "cover": "B0HT8KJSJK.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Sacha’s Battle Notebook",
+   "native": "Le carnet de combat de Sacha",
+   "lang": "French → English · ages 10–13",
+   "store": "fr",
+   "blurb": "The same school year seen by Ainhoa’s twin brother: the same method, his own story, his own lockers, friends and very small anger problems.",
+   "extras": [
+    "audio",
+    "sample"
+   ],
+   "books": [
+    {
+     "t": "Tome 1 · 6e (A1)",
+     "f": {
+      "Paperback": "B0HSLBZHVK"
+     },
+     "cover": "sacha-1.jpg"
+    },
+    {
+     "t": "Tome 2 · 5e (A2)",
+     "f": {
+      "Paperback": "B0HTB4M713"
+     },
+     "cover": "B0HTB4M713.jpg"
+    }
+   ]
+  }
+ ],
+ "aviation": [
+  {
+   "name": "Recognising Airliners · the spotter’s visual guide",
+   "native": "",
+   "lang": "One edition per airport, in the local language",
+   "store": "",
+   "blurb": "How to tell an A320 from a 737 at a glance: engines, wings, tail and nose, then the airlines and the best spotting places of each airport.",
+   "extras": [],
+   "books": [
+    {
+     "t": "Madrid-Barajas (Spanish)",
+     "store": "es",
+     "f": {
+      "Paperback": "B0HP983L1W",
+      "Hardcover": "B0HPPNTDVG",
+      "Kindle": "B0HP89BJH9"
+     },
+     "cover": "spotter-mad.jpg"
+    },
+    {
+     "t": "Paris-Orly (French)",
+     "store": "fr",
+     "f": {
+      "Paperback": "B0HP8K7LQJ",
+      "Hardcover": "B0HPPG4C5N",
+      "Kindle": "B0HP87HJXK"
+     },
+     "cover": "B0HP8K7LQJ.jpg"
+    },
+    {
+     "t": "London Heathrow (English)",
+     "store": "co.uk",
+     "f": {
+      "Hardcover": "B0HQ3J1YM2"
+     },
+     "cover": "B0HQ3J1YM2.jpg"
+    },
+    {
+     "t": "Manchester (English)",
+     "store": "co.uk",
+     "f": {
+      "Hardcover": "B0HRS6LT8S"
+     },
+     "cover": "B0HRS6LT8S.jpg"
+    },
+    {
+     "t": "New York JFK & Newark (English)",
+     "store": "com",
+     "f": {
+      "Hardcover": "B0HPZTC77F",
+      "Kindle": "B0HPZ9FN4K"
+     },
+     "cover": "B0HPZTC77F.jpg"
+    },
+    {
+     "t": "Los Angeles LAX (English)",
+     "store": "com",
+     "f": {
+      "Hardcover": "B0HRSGXVBK"
+     },
+     "cover": "B0HRSGXVBK.jpg"
+    },
+    {
+     "t": "Amsterdam Schiphol (Dutch)",
+     "store": "nl",
+     "f": {
+      "Hardcover": "B0HSLHG37W"
+     },
+     "cover": "B0HSLHG37W.jpg"
+    },
+    {
+     "t": "Frankfurt (German)",
+     "store": "de",
+     "f": {
+      "Hardcover": "B0HQX31Z34"
+     },
+     "cover": "B0HQX31Z34.jpg"
+    },
+    {
+     "t": "Rome Fiumicino (Italian)",
+     "store": "it",
+     "f": {
+      "Hardcover": "B0HQWXFZWV"
+     },
+     "cover": "B0HQWXFZWV.jpg"
+    },
+    {
+     "t": "Lisbon (Portuguese)",
+     "store": "es",
+     "f": {
+      "Hardcover": "B0HSLJWP65"
+     },
+     "cover": "B0HSLJWP65.jpg"
+    },
+    {
+     "t": "Rio de Janeiro Galeão (Portuguese)",
+     "store": "com",
+     "f": {
+      "Hardcover": "B0HTB95ZZ5"
+     },
+     "cover": "B0HTB95ZZ5.jpg"
+    },
+    {
+     "t": "Montréal (French)",
+     "store": "ca",
+     "f": {
+      "Hardcover": "B0HT8X82MX"
+     },
+     "cover": "B0HT8X82MX.jpg"
+    },
+    {
+     "t": "Tokyo Haneda (Japanese)",
+     "store": "co.jp",
+     "f": {
+      "Kindle": "B0HPZG6V6T"
+     },
+     "cover": "B0HPZG6V6T.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Alfa, Bravo, Décollage !",
+   "native": "",
+   "lang": "French · picture book",
+   "store": "fr",
+   "blurb": "The aviation alphabet for little pilots.",
+   "extras": [],
+   "books": [
+    {
+     "t": "L'abécédaire des petits pilotes",
+     "f": {
+      "Paperback": "B0HQXM7YC1"
+     },
+     "cover": "B0HQXM7YC1.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Aviation English",
+   "native": "",
+   "lang": "English · for controllers and pilots",
+   "store": "es",
+   "blurb": "For the ICAO English test and the ENAIRE controller exam: C1–C2 preparation, and the picture-description task broken into five layers.",
+   "extras": [
+    "supplement"
+   ],
+   "books": [
+    {
+     "t": "ATCO English: C1–C2 preparation",
+     "f": {
+      "Paperback": "B0HK3YYLR9",
+      "Hardcover": "B0HK7WWP5K"
+     },
+     "supp": "https://www.atco.academy/suplemento?libro=english",
+     "cover": "B0HK3YYLR9.jpg"
+    },
+    {
+     "t": "Picture This: describe any aviation photograph like a Level 6",
+     "f": {
+      "Paperback": "B0HK41DZ6B",
+      "Kindle": "B0HK38GRVL"
+     },
+     "supp": "https://www.atco.academy/suplemento?libro=picture",
+     "cover": "picture-this.jpg"
+    }
+   ]
+  }
+ ],
+ "aptitude": [
+  {
+   "name": "Psicotécnicos ENAIRE",
+   "native": "",
+   "lang": "Spanish · air traffic controller selection",
+   "store": "es",
+   "site": "https://www.atco.academy",
+   "blurb": "The method, the training and the exams for the ENAIRE aptitude test, in three books.",
+   "extras": [
+    "supplement"
+   ],
+   "books": [
+    {
+     "t": "1 · El método",
+     "f": {
+      "Paperback": "B0HKFW2YV7"
+     },
+     "supp": "https://www.atco.academy/suplemento?libro=psico1",
+     "cover": "B0HKFW2YV7.jpg"
+    },
+    {
+     "t": "2 · Entrenamiento",
+     "f": {
+      "Paperback": "B0HKFYSCHH"
+     },
+     "supp": "https://www.atco.academy/suplemento?libro=psico2",
+     "cover": "B0HKFYSCHH.jpg"
+    },
+    {
+     "t": "3 · Exámenes",
+     "f": {
+      "Paperback": "B0HLD4PDR5"
+     },
+     "supp": "https://www.atco.academy/suplemento?libro=psico3",
+     "cover": "B0HLD4PDR5.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Psicotécnicos Policía Nacional",
+   "native": "",
+   "lang": "Spanish · National Police, Escala Básica",
+   "store": "es",
+   "site": "https://policia.academy",
+   "blurb": "24 question types explained, 1,500+ exercises by level and full timed exams in the current format.",
+   "extras": [
+    "supplement"
+   ],
+   "books": [
+    {
+     "t": "1 · El método",
+     "f": {
+      "Paperback": "B0HMP6YNGY"
+     },
+     "supp": "https://policia.academy/suplemento?libro=pn1",
+     "cover": "policia-1.jpg"
+    },
+    {
+     "t": "2 · Entrenamiento",
+     "f": {
+      "Paperback": "B0HMNYKFYT"
+     },
+     "supp": "https://policia.academy/suplemento?libro=pn2",
+     "cover": "policia-2.jpg"
+    },
+    {
+     "t": "3 · Exámenes",
+     "f": {
+      "Paperback": "B0HNGPM8VG"
+     },
+     "supp": "https://policia.academy/suplemento?libro=pn3",
+     "cover": "policia-3.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Psicotécnicos Guardia Civil",
+   "native": "",
+   "lang": "Spanish · Guardia Civil",
+   "store": "es",
+   "blurb": "Intellectual aptitude tests for Cabos y Guardias, step by step.",
+   "extras": [],
+   "books": [
+    {
+     "t": "1 · El método",
+     "f": {
+      "Paperback": "B0HNH62JGJ"
+     },
+     "cover": "B0HNH62JGJ.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Psicotécnicos Auxiliar Administrativo del Estado",
+   "native": "",
+   "lang": "Spanish · civil service",
+   "store": "es",
+   "blurb": "Data tables, calculation, series and coding for the INAP exam.",
+   "extras": [],
+   "books": [
+    {
+     "t": "El método",
+     "f": {
+      "Paperback": "B0HQX4M9TT"
+     },
+     "cover": "B0HQX4M9TT.jpg"
+    },
+    {
+     "t": "Entrenamiento",
+     "f": {
+      "Paperback": "B0HRS8NXFQ"
+     },
+     "cover": "B0HRS8NXFQ.jpg"
+    },
+    {
+     "t": "Exámenes",
+     "f": {
+      "Paperback": "B0HRSDJJCM"
+     },
+     "cover": "B0HRSDJJCM.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Psychometric Tests for People Who Hate Psychometric Tests",
+   "native": "",
+   "lang": "English",
+   "store": "com",
+   "blurb": "The method, the drills and 38 full timed papers.",
+   "extras": [],
+   "books": [
+    {
+     "t": "Book 1 · The Method",
+     "f": {
+      "Paperback": "B0HLXJ7G6R"
+     },
+     "cover": "B0HLXJ7G6R.jpg"
+    },
+    {
+     "t": "Book 2 · The Drills",
+     "f": {
+      "Paperback": "B0HKJKVX6C"
+     },
+     "cover": "B0HKJKVX6C.jpg"
+    },
+    {
+     "t": "Book 3 · The Boss Fights",
+     "f": {
+      "Paperback": "B0HLLDXX2Q"
+     },
+     "cover": "B0HLLDXX2Q.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Eignungstests für Leute, die Eignungstests hassen",
+   "native": "",
+   "lang": "German",
+   "store": "de",
+   "blurb": "Die Methode, das Training und die Prüfungen.",
+   "extras": [],
+   "books": [
+    {
+     "t": "Band 1 · Die Methode",
+     "f": {
+      "Paperback": "B0HKKCRXY5"
+     },
+     "cover": "B0HKKCRXY5.jpg"
+    },
+    {
+     "t": "Band 2 · Das Training",
+     "f": {
+      "Paperback": "B0HLXN6XCR"
+     },
+     "cover": "B0HLXN6XCR.jpg"
+    },
+    {
+     "t": "Band 3 · Die Prüfungen",
+     "f": {
+      "Paperback": "B0HLYZBXHD"
+     },
+     "cover": "B0HLYZBXHD.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Tests psychotechniques pour ceux qui détestent les tests psychotechniques",
+   "native": "",
+   "lang": "French",
+   "store": "fr",
+   "blurb": "La méthode, l'entraînement et les examens.",
+   "extras": [],
+   "books": [
+    {
+     "t": "Livre 1 · La méthode",
+     "f": {
+      "Paperback": "B0HKK9PW82"
+     },
+     "cover": "B0HKK9PW82.jpg"
+    },
+    {
+     "t": "Livre 2 · L'entraînement",
+     "f": {
+      "Paperback": "B0HKL3NJ8P"
+     },
+     "cover": "B0HKL3NJ8P.jpg"
+    },
+    {
+     "t": "Livre 3 · Les examens",
+     "f": {
+      "Paperback": "B0HKMR5CBH"
+     },
+     "cover": "B0HKMR5CBH.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Logique & Calcul TAGE MAGE et Score IAE-Message",
+   "native": "",
+   "lang": "French · business schools",
+   "store": "fr",
+   "blurb": "Calculation, minimal conditions and logic explained step by step, with 335 corrected questions.",
+   "extras": [],
+   "books": [
+    {
+     "t": "2027 · La méthode",
+     "f": {
+      "Paperback": "B0HPZCWF8P"
+     },
+     "cover": "B0HPZCWF8P.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Test psicoattitudinali e logica",
+   "native": "",
+   "lang": "Italian · Carabinieri, Polizia, GdF, VFI",
+   "store": "it",
+   "blurb": "Tutte le tipologie passo per passo.",
+   "extras": [],
+   "books": [
+    {
+     "t": "2027 · Il metodo",
+     "f": {
+      "Paperback": "B0HPZHKYPD"
+     },
+     "cover": "B0HPZHKYPD.jpg"
+    }
+   ]
+  }
+ ]
 }
