@@ -1,0 +1,68 @@
+/* Aristotl.es: estilos comunes de la portada (el método) y de la biblioteca (/books). Misma paleta que el test. */
+:root{
+  --ink:#1B1426; --house:#150F1F; --gold:#E9B85C; --gold-bright:#F2D08A; --gold-dim:#8C6E36;
+  --paper:#F4EFE4; --on-paper:#221A2B; --on-paper-soft:#5B5066;
+  --on-dark:#EDE6F2; --on-dark-soft:#A99FB5; --line:rgba(233,184,92,.20);
+  --c-lang:#7FB3E0; --c-avia:#8FD0B0; --c-apt:#E9B85C; --c-speak:#E58FA8;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--on-dark);line-height:1.6;
+  background:radial-gradient(120% 70% at 50% -10%, rgba(233,184,92,.08), transparent 55%),linear-gradient(180deg,var(--ink),var(--house));
+  background-attachment:fixed;min-height:100vh;-webkit-font-smoothing:antialiased;}
+a{color:inherit;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(16px,5vw,40px);}
+.narrow{max-width:760px;}
+.topnav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:28px;margin-bottom:24px;}
+.topnav .brand{font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:var(--on-dark);text-decoration:none;}
+.topnav .navlinks{display:flex;gap:8px;flex-wrap:wrap;}
+.topnav .navlinks a{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.04em;text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--on-dark-soft);transition:color .15s,border-color .15s;}
+.topnav .navlinks a:hover,.topnav .navlinks a[aria-current]{color:var(--gold);border-color:var(--gold);}
+.eyebrow{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 18px;}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-.01em;}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.04;margin:0 0 20px;}
+h1 em,h2 em{font-style:italic;color:var(--gold-bright);}
+h2{font-size:clamp(28px,4.6vw,42px);line-height:1.1;margin:0 0 14px;}
+h3{font-size:22px;margin:0 0 8px;}
+.sub{font-size:clamp(16px,2.3vw,19px);color:var(--on-dark-soft);max-width:62ch;}
+.muted{color:var(--on-dark-soft);}
+.btn{display:inline-block;background:var(--gold);color:#241606;font-weight:600;font-size:16px;padding:14px 30px;border-radius:999px;text-decoration:none;border:1px solid var(--gold);transition:transform .15s,box-shadow .2s,background .2s;}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 34px -10px rgba(233,184,92,.55);background:var(--gold-bright);}
+.btn.ghost{background:transparent;color:var(--gold);}
+.btn.small{font-size:14px;padding:10px 20px;}
+.actions{display:flex;gap:12px;flex-wrap:wrap;}
+.hero{padding:clamp(44px,8vw,96px) 0 clamp(30px,5vw,56px);}
+.quote{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(18px,2.6vw,22px);color:var(--on-dark);border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:0 0 26px;max-width:58ch;}
+.quote small{display:block;font-family:'Space Mono',monospace;font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-soft);margin-top:8px;}
+section{padding:clamp(40px,7vw,80px) 0;border-top:1px solid var(--line);}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;}
+.card{background:rgba(244,239,228,.035);border:1px solid var(--line);border-radius:18px;padding:22px 20px;}
+.card p{margin:0;color:var(--on-dark-soft);font-size:15px;}
+.card .num{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.18em;color:var(--gold);margin-bottom:10px;display:block;}
+.card ul{margin:12px 0 0;padding-left:18px;color:var(--on-dark-soft);font-size:14px;}
+.card ul li{margin:4px 0;}
+.door{display:flex;flex-direction:column;gap:10px;text-decoration:none;border-color:color-mix(in srgb,var(--dc,var(--gold)) 45%,transparent);transition:transform .15s,background .2s;}
+.door:hover{transform:translateY(-3px);background:color-mix(in srgb,var(--dc,var(--gold)) 9%,transparent);}
+.door .kicker{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dc,var(--gold));}
+.door .go{margin-top:auto;color:var(--dc,var(--gold));font-weight:600;font-size:15px;}
+.stats{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:30px;}
+.stats div{font-family:'Space Mono',monospace;font-size:13px;color:var(--on-dark-soft);}
+.stats b{display:block;font-family:'Fraunces',serif;font-size:30px;color:var(--gold-bright);font-weight:600;}
+.badge{display:inline-block;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--on-dark-soft);}
+.badge.soon{border-color:var(--gold-dim);color:var(--gold);}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px;}
+.book{background:rgba(244,239,228,.03);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;}
+.book .t{font-family:'Fraunces',serif;font-size:17px;line-height:1.25;color:var(--on-dark);}
+.book .m{font-size:13px;color:var(--on-dark-soft);}
+.book .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px;}
+.book .links a{font-family:'Space Mono',monospace;font-size:11px;text-decoration:none;padding:5px 10px;border-radius:999px;border:1px solid var(--gold-dim);color:var(--gold);}
+.book .links a:hover{background:rgba(233,184,92,.12);}
+.coll{margin-top:44px;}
+.coll:first-of-type{margin-top:10px;}
+.coll .lang{font-family:'Space Mono',monospace;font-size:11px;color:var(--on-dark-soft);letter-spacing:.1em;}
+.extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px;}
+.extras .card{padding:16px 18px;}
+footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--on-dark-soft);font-size:14px;}
+footer p{margin:6px 0;}
+footer a{color:var(--gold);}
+@media (max-width:560px){.topnav{justify-content:center;}.hero{text-align:left;}}
