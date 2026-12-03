@@ -14,7 +14,10 @@ os.makedirs(os.path.dirname(tokf), exist_ok=True)
 TOKEN = json.load(open(tokf))['token'] if os.path.exists(tokf) else 'p' + secrets.token_hex(3)
 json.dump({'token': TOKEN}, open(tokf, 'w'))
 IATA = {'Madrid': 'MAD', 'Paris-Orly': 'ORY', 'London Heathrow': 'LHR', 'Manchester': 'MAN', 'New York': 'JFK', 'Los Angeles': 'LAX', 'Amsterdam': 'AMS',
-        'Frankfurt': 'FRA', 'Rome': 'FCO', 'Lisbon': 'LIS', 'Rio de Janeiro': 'GIG', 'Montréal': 'YUL', 'Tokyo': 'HND'}
+        'Frankfurt': 'FRA', 'Rome': 'FCO', 'Lisbon': 'LIS', 'Rio de Janeiro': 'GIG', 'Montréal': 'YUL', 'Tokyo': 'HND',
+        'Barcelona': 'BCN', 'Paris-Charles de Gaulle': 'CDG', 'Paris-CDG': 'CDG'}
+# guías impresas con QR que aún no están en catalogue.json (sin ASIN todavía): su dirección corta /s/<IATA>/ ya tiene que funcionar
+PENDIENTES = {'BCN': ('es', 'Barcelona-El Prat'), 'CDG': ('fr', 'Paris-Charles de Gaulle')}
 LNAME = {'Spanish': 'es', 'French': 'fr', 'English': 'en', 'Dutch': 'nl', 'German': 'de', 'Italian': 'it', 'Portuguese': 'pt', 'Japanese': 'ja'}
 T = {
  'es': dict(name='Español', title='¿Qué avión es?', sub='Una foto, cuatro respuestas: ¿lo reconoces? Juega gratis (nivel fácil, 5 preguntas) y aprende las claves de cada modelo.', guides='Las guías en español', buy='Ver en Amazon', have='¿Tienes la guía?', unlock='El juego completo (todos los niveles y «Deduce el avión») es para los lectores: escanea el QR de la página 2 de tu libro y te lo enviamos por WhatsApp.', full='Juego completo · lectores', quiz='¿Qué avión es?', deduce='Deduce el avión', note='Todos los niveles, sin límite. Gracias por leer la guía.', wa='¡Hola! Tengo la guía spotter de {apt} y quiero el juego completo de aviones (código SPOT-{iata}).', wabtn='Pedir por WhatsApp', wahead='Tu juego completo de aviones', walead='Se abre WhatsApp con el mensaje ya escrito: envíalo y te mandamos el enlace en el mismo chat.'),
@@ -70,7 +73,9 @@ for l, t in T.items():
     write(os.path.join(d2, 'index.html'), HEAD.format(lang=l, title=E(t['full']), desc='', robots='<meta name="robots" content="noindex, nofollow" />') + body2 + FOOT)
 # 3) petición por WhatsApp (destino del QR de los libros): /spotter?l=xx&a=IATA
 WAJS = json.dumps({l: {'wa': t['wa'], 'btn': t['wabtn'], 'h': t['wahead'], 'p': t['walead']} for l, t in T.items()}, ensure_ascii=False)
-APTS = json.dumps({g['iata']: g['apt'] for gs in GUIDES.values() for g in gs}, ensure_ascii=False)
+_apts = {g['iata']: g['apt'] for gs in GUIDES.values() for g in gs}
+for _i, (_l, _a) in PENDIENTES.items(): _apts.setdefault(_i, _a)
+APTS = json.dumps(_apts, ensure_ascii=False)
 page = HEAD.format(lang='en', title='Spotter', desc='', robots='<meta name="robots" content="noindex, nofollow" />') + f'''<header class="hero solo" style="padding:40px 0"><p class="eyebrow">Aristotl.es · spotters</p><h1 id="h" style="font-size:clamp(36px,5vw,60px)"></h1><p class="sub" id="p"></p>
 <p style="margin-top:26px"><a class="btn" id="wa" href="https://wa.me/{WA}" rel="noopener" style="background:#25D366;border-color:#25D366;color:#06130a"></a></p></header>
 <script>(function(){{var T={WAJS},A={APTS};var q=new URLSearchParams(location.search),l=(q.get('l')||'en').toLowerCase(),a=(q.get('a')||'').toUpperCase();var t=T[l]||T.en;document.documentElement.lang=l;
@@ -82,4 +87,9 @@ for l, gs in GUIDES.items():
     for g in gs:
         short = page.replace("var q=new URLSearchParams(location.search),l=(q.get('l')||'en').toLowerCase(),a=(q.get('a')||'').toUpperCase();", f"var l='{l}',a='{g['iata']}';")
         write(os.path.join(ROOT, 's', g['iata'], 'index.html'), short)
+_hechas = {g['iata'] for gs in GUIDES.values() for g in gs}
+for _i, (_l, _a) in PENDIENTES.items():
+    if _i in _hechas: continue
+    short = page.replace("var q=new URLSearchParams(location.search),l=(q.get('l')||'en').toLowerCase(),a=(q.get('a')||'').toUpperCase();", f"var l='{_l}',a='{_i}';")
+    write(os.path.join(ROOT, 's', _i, 'index.html'), short)
 print('token lectores:', TOKEN, '· guías por idioma:', {l: [g['iata'] for g in v] for l, v in GUIDES.items()})
