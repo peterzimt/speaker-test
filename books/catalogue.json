@@ -176,6 +176,18 @@
       "Kindle": "B0HPZG6V6T"
      },
      "cover": "B0HPZG6V6T.jpg"
+    },
+    {
+     "t": "Barcelona-El Prat (Spanish)",
+     "store": "es",
+     "f": {},
+     "cover": "spotter-bcn.jpg"
+    },
+    {
+     "t": "Paris-Charles de Gaulle (French)",
+     "store": "fr",
+     "f": {},
+     "cover": "spotter-cdg.jpg"
     }
    ],
    "game_page": "/books/aviation/game/en/"

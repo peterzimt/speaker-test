@@ -32,6 +32,7 @@ T = {
 C = json.load(open(os.path.join(ROOT, 'books', 'catalogue.json')))
 GUIDES = {l: [] for l in T}
 for b in C['aviation'][0]['books']:
+    if not b['f']: continue  # sin ASIN todavía: queda en PENDIENTES hasta tener enlace
     m = re.match(r'(.+?) \((\w+)\)', b['t']); lang = LNAME[m.group(2)]; apt = m.group(1)
     iata = next(v for k, v in IATA.items() if apt.startswith(k))
     asin = b['f'].get('Paperback') or b['f'].get('Hardcover') or b['f'].get('Kindle')
