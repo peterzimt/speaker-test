@@ -180,13 +180,17 @@
     {
      "t": "Barcelona-El Prat (Spanish)",
      "store": "es",
-     "f": {},
+     "f": {
+      "Hardcover": "B0HV8BMGCP"
+     },
      "cover": "spotter-bcn.jpg"
     },
     {
      "t": "Paris-Charles de Gaulle (French)",
      "store": "fr",
-     "f": {},
+     "f": {
+      "Hardcover": "B0HV2G1K81"
+     },
      "cover": "spotter-cdg.jpg"
     }
    ],
