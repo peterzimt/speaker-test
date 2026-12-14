@@ -15,9 +15,9 @@ TOKEN = json.load(open(tokf))['token'] if os.path.exists(tokf) else 'p' + secret
 json.dump({'token': TOKEN}, open(tokf, 'w'))
 IATA = {'Madrid': 'MAD', 'Paris-Orly': 'ORY', 'London Heathrow': 'LHR', 'Manchester': 'MAN', 'New York': 'JFK', 'Los Angeles': 'LAX', 'Amsterdam': 'AMS',
         'Frankfurt': 'FRA', 'Rome': 'FCO', 'Lisbon': 'LIS', 'Rio de Janeiro': 'GIG', 'Montréal': 'YUL', 'Tokyo': 'HND',
-        'Barcelona': 'BCN', 'Paris-Charles de Gaulle': 'CDG', 'Paris-CDG': 'CDG'}
+        'Barcelona': 'BCN', 'Paris-Charles de Gaulle': 'CDG', 'Paris-CDG': 'CDG', 'München': 'MUC', 'Munich': 'MUC', 'Atlanta': 'ATL'}
 # guías impresas con QR que aún no están en catalogue.json (sin ASIN todavía): su dirección corta /s/<IATA>/ ya tiene que funcionar
-PENDIENTES = {'BCN': ('es', 'Barcelona-El Prat'), 'CDG': ('fr', 'Paris-Charles de Gaulle')}
+PENDIENTES = {'BCN': ('es', 'Barcelona-El Prat'), 'CDG': ('fr', 'Paris-Charles de Gaulle'), 'MUC': ('de', 'München'), 'ATL': ('en', 'Atlanta')}
 LNAME = {'Spanish': 'es', 'French': 'fr', 'English': 'en', 'Dutch': 'nl', 'German': 'de', 'Italian': 'it', 'Portuguese': 'pt', 'Japanese': 'ja'}
 T = {
  'es': dict(name='Español', title='¿Qué avión es?', sub='Una foto, cuatro respuestas: ¿lo reconoces? Juega gratis (nivel fácil, 5 preguntas) y aprende las claves de cada modelo.', guides='Las guías en español', buy='Ver en Amazon', have='¿Tienes la guía?', unlock='El juego completo (todos los niveles y «Deduce el avión») es para los lectores: escanea el QR de la página 2 de tu libro y te lo enviamos por WhatsApp.', full='Juego completo · lectores', quiz='¿Qué avión es?', deduce='Deduce el avión', note='Todos los niveles, sin límite. Gracias por leer la guía.', wa='¡Hola! Tengo la guía spotter de {apt} y quiero el juego completo de aviones (código SPOT-{iata}).', wabtn='Pedir por WhatsApp', wahead='Tu juego completo de aviones', walead='Se abre WhatsApp con el mensaje ya escrito: envíalo y te mandamos el enlace en el mismo chat.'),
