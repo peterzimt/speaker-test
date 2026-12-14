@@ -192,6 +192,18 @@
       "Hardcover": "B0HV2G1K81"
      },
      "cover": "spotter-cdg.jpg"
+    },
+    {
+     "t": "Munich (German)",
+     "store": "de",
+     "f": {},
+     "cover": "spotter-muc.jpg"
+    },
+    {
+     "t": "Atlanta (English)",
+     "store": "com",
+     "f": {},
+     "cover": "spotter-atl.jpg"
     }
    ],
    "game_page": "/books/aviation/game/en/"

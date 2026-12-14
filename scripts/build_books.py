@@ -46,7 +46,7 @@ SECTIONS = {
     'desc': 'Language courses written as stories: 15-minute lessons in dialogues, translation opposite, corrected exercises and free audio.'},
   'aviation': {'file': 'aviation.html', 'color': 'var(--c-avia)', 'kicker': 'Aviation', 'h1': 'Read the sky <em>at a glance</em>',
     'sub': 'Spotter guides for the big airports, an aviation alphabet for little pilots, and aviation English for controllers and pilots.',
-    'desc': 'Spotter guides to recognise airliners at 15 airports, an aviation ABC for children and aviation English books.'},
+    'desc': 'Spotter guides to recognise airliners at 17 airports, an aviation ABC for children and aviation English books.'},
   'aptitude': {'file': 'aptitude-tests.html', 'color': 'var(--c-apt)', 'kicker': 'Aptitude tests', 'h1': 'Aptitude tests, <em>one pattern at a time</em>',
     'sub': 'Every question type named, explained and drilled from level 1 to exam level, then full timed papers. In Spanish, English, French, German and Italian.',
     'desc': 'Aptitude and psychometric test books: the method, graded drills and full timed exams, in five languages.'},
