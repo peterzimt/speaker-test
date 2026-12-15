@@ -176,7 +176,7 @@ svg text{font-family:var(--mono);font-size:24px;fill:var(--terra);}
           <div class="actions" style="margin-top:18px"><a class="btn small" href="https://www.atco.academy/psicotecnicos-enaire" rel="noopener">Psicotécnicos ENAIRE →</a><a class="btn small ghost" href="https://www.atco.academy/simulacro-enaire" rel="noopener">Simulacro de hoy</a></div></div>
         <div class="card"><span class="num">Policía Nacional · Escala Básica</span><h3>Policía Academy</h3>
           <p>Lecciones por tipo, de fácil a difícil, y tests con preguntas generadas cada vez, más matrices tipo CI y comprensión lectora con reloj.</p>
-          <ul><li>Temario gratis y sin tarjeta</li><li>Psicotécnicos en la sección Premium: desde 9,99 € al mes o 89,99 € al año</li><li>iOS, Android y navegador</li></ul>
+          <ul><li>Temario gratis y sin tarjeta</li><li>Psicotécnicos en la sección Premium: desde 9,99 € al mes o 89,99 € al año</li><li>En el navegador; apps de iOS y Android en camino</li></ul>
           <div class="actions" style="margin-top:18px"><a class="btn small" href="https://policia.academy/psicotecnicos-policia-nacional.html" rel="noopener">Psicotécnicos Policía →</a><a class="btn small ghost" href="https://policia.academy/precios.html" rel="noopener">Precios</a></div></div>
       </div>
       <p class="muted small" style="margin-top:22px;max-width:44em">Los libros y las dos apps son de Pierre, controlador en el SDP de Barajas (Servicio de Dirección de Plataforma). ATCO Academy y Policía Academy son plataformas independientes, sin relación con ENAIRE ni con la Dirección General de la Policía. Precios de las webs de cada app en diciembre de 2026.</p>
