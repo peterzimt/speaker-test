@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Test psicotécnico gratis y método para preparar psicotécnicos de oposiciones · Aristotl.es</title>
+<meta name="description" content="Test psicotécnico gratis y sin registro: %%N%% preguntas con la corrección y el patrón de cada una. Libros por oposición (Policía Nacional, Guardia Civil, ENAIRE, Auxiliar Administrativo) y apps." />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#FFFFFF" />
+<link rel="canonical" href="https://aristotl.es/psicotecnicos/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Aristotl.es" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:url" content="https://aristotl.es/psicotecnicos/" />
+<meta property="og:title" content="Test psicotécnico gratis · Aristotl.es" />
+<meta property="og:description" content="%%N%% preguntas sin registro, con el patrón de cada una explicado. Y el método, los libros y las apps para tu oposición." />
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css" />
+<style>
+[hidden]{display:none !important;}
+main,header{overflow-wrap:break-word;}
+.hero h1{font-size:clamp(42px,7.4vw,96px);}
+.brief{border:1px solid var(--ink);background:#fff;padding:20px 22px;margin:34px 0 0;max-width:760px;}
+.brief dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:17px;}
+.brief dt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);padding-top:5px;}
+.brief dd{margin:0;color:var(--ink-2);}
+.testbox{border:1px solid var(--ink);background:#fff;padding:clamp(16px,4vw,34px);margin-top:26px;}
+.quiz{list-style:none;margin:0;padding:0;}
+.q{padding:0 0 30px;margin:0 0 30px;border-bottom:1px solid var(--rule);}
+.quiz.js .q{border:none;margin:0;padding:0;}
+.q .qn{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 8px;}
+.q .qt{font-size:clamp(19px,2.4vw,23px);line-height:1.4;margin:0 0 14px;}
+.stem{font-family:var(--mono);font-size:clamp(20px,5.2vw,30px);letter-spacing:.04em;margin:0 0 18px;}
+.stem.figs{font-family:var(--serif);}
+.fig{max-width:100%;height:auto;display:block;}
+svg .cl{fill:none;stroke:var(--rule);stroke-width:1.5;}
+svg circle,svg rect:not(.cl),svg polygon{fill:var(--ink);}
+svg line{stroke:var(--ink);stroke-width:5;stroke-linecap:round;}
+svg text{font-family:var(--mono);font-size:24px;fill:var(--terra);}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.opts.long{grid-template-columns:1fr;}
+.opt{font:inherit;font-size:18px;color:var(--ink);text-align:left;background:#fff;border:1px solid var(--ink);padding:10px 14px;min-height:54px;display:flex;gap:12px;align-items:center;cursor:pointer;line-height:1.3;}
+.opt b{font-family:var(--mono);font-weight:500;font-size:12px;color:var(--ink-3);flex:none;}
+.opt svg{display:block;}
+.quiz.js .opt:hover{background:var(--paper-2);}
+.opt.ok{border-color:var(--c-avia);background:#E7F2EC;box-shadow:inset 0 0 0 1px var(--c-avia);}
+.opt.ko{border-color:var(--terra);background:var(--terra-soft);box-shadow:inset 0 0 0 1px var(--terra);}
+.quiz.done .opt{cursor:default;}
+.fb{margin-top:16px;padding:14px 16px;background:var(--paper-2);border-left:3px solid var(--terra);font-size:17px;}
+.fb p{margin:0;}
+.fb .v{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px;}
+.fb .v.ok{color:var(--c-avia);} .fb .v.ko{color:var(--terra);}
+.q .next{margin-top:16px;}
+.sol{margin-top:14px;font-size:17px;}
+.sol summary{cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--terra);}
+.qbar{display:flex;gap:3px;margin:0 0 20px;}
+.qbar i{flex:1;height:6px;background:var(--rule);}
+.qbar i.ok{background:var(--c-avia);} .qbar i.ko{background:var(--terra);} .qbar i.now{background:var(--ink);}
+.res h3{font-size:clamp(40px,8vw,64px);margin:0 0 6px;}
+.fam{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin:18px 0;font-size:17px;}
+.fam .bar{grid-column:1 / -1;height:6px;background:var(--rule);}
+.fam .bar i{display:block;height:100%;background:var(--terra);}
+.fam .n{font-family:var(--mono);font-size:13px;}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:26px;}
+.cols .card h3{font-size:28px;}
+.cols .card p+p{margin-top:10px;}
+.cols .card ul{margin:10px 0 0;padding-left:18px;color:var(--ink-2);font-size:17px;}
+.coll h3{font-size:clamp(28px,4vw,40px);margin:0 0 8px;}
+.coll .lang a{color:var(--terra);}
+.book .links a{background:#fff;}
+.faq{border-top:1px solid var(--rule);padding:14px 0;}
+.faq summary{cursor:pointer;font-family:var(--display);font-size:clamp(22px,3vw,27px);line-height:1.2;}
+.faq p{color:var(--ink-2);margin:10px 0 0;max-width:42em;}
+.upd{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink-3);margin-top:18px;}
+@media (max-width:520px){
+  .brief dl{grid-template-columns:1fr;gap:2px;}
+  .brief dd{margin-bottom:10px;}
+  .opt{padding:10px 12px;}
+}
+</style>
+<script type="application/ld+json">%%PAGE_LD%%</script>
+<script type="application/ld+json">%%FAQ_LD%%</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav">
+    <a href="/" class="brand">aristotl<i>.es</i></a>
+    <div class="navlinks">
+      <a href="#test">Test gratis</a>
+      <a href="#libros">Libros</a>
+      <a href="#apps">Apps</a>
+      <a href="/">El método</a>
+    </div>
+  </nav>
+  <div class="meander"></div>
+
+  <header class="hero solo" style="padding-bottom:20px">
+    <p class="eyebrow">Psicotécnicos · oposiciones y procesos de selección</p>
+    <h1>Test psicotécnico gratis, <em>y el método para prepararlo</em></h1>
+    <p class="sub">%%N%% preguntas sin cuenta ni email: series numéricas, series de letras, analogías, razonamiento lógico y figuras. Cada corrección nombra el patrón, porque un psicotécnico se aprueba reconociendo patrones, no adivinando.</p>
+    <div class="actions" style="margin-top:26px">
+      <a class="btn" href="#test">Hacer el test →</a>
+      <a class="btn ghost" href="#libros">Libros por oposición</a>
+    </div>
+    <div class="brief">
+      <dl>
+        <dt>Qué es</dt><dd>Un test psicotécnico gratis de %%N%% preguntas que se corrige al momento, explica cada respuesta y al final te dice qué familia de preguntas te cuesta más.</dd>
+        <dt>Para quién</dt><dd>Opositores a Policía Nacional, Guardia Civil, controlador aéreo (ENAIRE) y Auxiliar Administrativo del Estado, y cualquiera que prepare un psicotécnico de selección.</dd>
+        <dt>Libros</dt><dd>Colecciones por oposición en Amazon.es: el método, el entrenamiento y los exámenes.</dd>
+        <dt>Apps</dt><dd>ATCO Academy (controlador aéreo, ENAIRE) y Policía Academy (Policía Nacional): lecciones por tipo de prueba y ejercicios generados sin límite.</dd>
+        <dt>Precio</dt><dd>Test gratis. Libros de Psicotécnicos ENAIRE a 25,99 €. Psicotécnicos en la app: ATCO Academy Premium desde 24,99 € al mes; Policía Academy Premium desde 9,99 € al mes.</dd>
+      </dl>
+    </div>
+  </header>
+</div>
+
+<section id="test">
+  <div class="wrap chap">
+    <div class="letter">Α<small>El test</small></div>
+    <div>
+      <h2>%%N%% preguntas, <em>un patrón en cada una</em></h2>
+      <p class="sub">Unos diez minutos. Sin reloj: aquí lo que importa es ver el patrón. Las letras se cuentan con el abecedario español, Ñ incluida.</p>
+      <div class="testbox">
+        <div class="qbar" id="qbar" hidden></div>
+        %%QUIZ%%
+        <div class="res" id="qres" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tint" id="metodo">
+  <div class="wrap chap">
+    <div class="letter">Β<small>El método</small></div>
+    <div>
+      <h2>Cuatro pasos, <em>aplicados al psicotécnico</em></h2>
+      <p class="sub">Es el mismo método de todos los libros de esta web, inspirado en cómo enseñaba Aristóteles. En un psicotécnico encaja especialmente bien, porque cada tipo de pregunta esconde una familia corta de patrones.</p>
+      <div class="moves">
+        <div class="move"><div class="n">I</div><div><h3>Nombra el patrón</h3><p>Diferencias crecientes, series intercaladas, operación compuesta, giro constante… Con nombre, un patrón se reconoce en segundos; sin él, cada pregunta parece nueva.</p></div>
+          <div class="specimen"><span class="lab">Del test · pregunta 9</span>3, 7, 15, 31, ?<br><span class="mono" style="color:var(--terra)">Diferencias +4, +8, +16 → se duplican → ×2 + 1 → 63</span></div></div>
+        <div class="move"><div class="n">II</div><div><h3>Un poco cada día</h3><p>Veinte minutos diarios de un mismo tipo rinden más que una tarde entera de test variados. Primero un patrón, luego el siguiente.</p></div>
+          <div class="specimen"><span class="lab">Una semana tipo</span>Lunes series numéricas · martes letras · miércoles lógica · jueves figuras · viernes repaso de fallos · fin de semana, un examen con reloj</div></div>
+        <div class="move"><div class="n">III</div><div><h3>Explícalo en voz alta</h3><p>Si puedes decir la regla en una frase («impares +3, pares −3»), la tienes. Si no, aún estás adivinando.</p></div>
+          <div class="specimen"><span class="lab">Del test · pregunta 5</span>4, 20, 7, 17, 10, 14, ?<br><span class="mono" style="color:var(--terra)">«Dos series: una sube de 3, otra baja de 3» → 13</span></div></div>
+        <div class="move"><div class="n">IV</div><div><h3>Corrige y repite</h3><p>Cada fallo se explica, y se repite con otro ejercicio del mismo patrón, no con el mismo. Semanas después, una segunda vuelta lo fija.</p></div>
+          <div class="specimen"><span class="lab">Después del test</span>Tu familia más floja es tu plan de mañana. Al terminar te decimos cuál es.</div></div>
+      </div>
+      <p class="muted" style="margin-top:26px;max-width:40em">El formato del psicotécnico cambia de una convocatoria a otra: número de preguntas, tiempo, si los errores restan. Lee siempre las bases de la tuya. Los patrones, en cambio, son casi siempre los mismos.</p>
+    </div>
+  </div>
+</section>
+
+<section id="libros">
+  <div class="wrap chap">
+    <div class="letter">Γ<small>Los libros</small></div>
+    <div>
+      <h2>Un libro para cada <em>oposición</em></h2>
+      <p class="sub">Cada colección sigue el mismo orden: el método (qué mirar en cada tipo), el entrenamiento (baterías por niveles) y los exámenes (pruebas completas con reloj). Todos los ejercicios llevan su solución explicada.</p>
+      %%BOOKS%%
+      <p class="muted" style="margin-top:30px">También en inglés, francés, alemán e italiano: <a href="/books/aptitude-tests.html" style="color:var(--terra)">todos los libros de psicotécnicos →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="tint" id="apps">
+  <div class="wrap chap">
+    <div class="letter">Δ<small>Las apps</small></div>
+    <div>
+      <h2>Para entrenar <em>cada día</em></h2>
+      <p class="sub">El papel sirve para simular el examen con lápiz y reloj. El volumen diario se lleva mejor en una app que genera ejercicios nuevos cada vez, así que nunca te aprendes las respuestas de memoria.</p>
+      <div class="cols">
+        <div class="card"><span class="num">Controlador aéreo · ENAIRE</span><h3>ATCO Academy</h3>
+          <p>Lecciones cortas que explican la lógica de cada tipo de prueba y ejercicios generados sin límite, cada uno con su resolución. Para avanzar en una lección hay que acertar 3 de 3.</p>
+          <ul><li>Temario gratis y sin tarjeta si sigues el camino</li><li>Psicotécnicos en Premium: 24,99 € al mes, 149 € al año o 249 € de por vida</li><li>Simulacro ENAIRE diario, gratis y sin registro: temario, psicotécnico e inglés</li><li>iPhone, Android y web</li></ul>
+          <div class="actions" style="margin-top:18px"><a class="btn small" href="https://www.atco.academy/psicotecnicos-enaire" rel="noopener">Psicotécnicos ENAIRE →</a><a class="btn small ghost" href="https://www.atco.academy/simulacro-enaire" rel="noopener">Simulacro de hoy</a></div></div>
+        <div class="card"><span class="num">Policía Nacional · Escala Básica</span><h3>Policía Academy</h3>
+          <p>Lecciones por tipo, de fácil a difícil, y tests con preguntas generadas cada vez, más matrices tipo CI y comprensión lectora con reloj.</p>
+          <ul><li>Temario gratis y sin tarjeta</li><li>Psicotécnicos en la sección Premium: desde 9,99 € al mes o 89,99 € al año</li><li>iOS, Android y navegador</li></ul>
+          <div class="actions" style="margin-top:18px"><a class="btn small" href="https://policia.academy/psicotecnicos-policia-nacional.html" rel="noopener">Psicotécnicos Policía →</a><a class="btn small ghost" href="https://policia.academy/precios.html" rel="noopener">Precios</a></div></div>
+      </div>
+      <p class="muted small" style="margin-top:22px;max-width:44em">Los libros y las dos apps son de Pierre, controlador en el SDP de Barajas (Servicio de Dirección de Plataforma). ATCO Academy y Policía Academy son plataformas independientes, sin relación con ENAIRE ni con la Dirección General de la Policía. Precios de las webs de cada app en diciembre de 2026.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap chap">
+    <div class="letter">Ε<small>Preguntas</small></div>
+    <div class="narrow">
+      <h2>Preguntas <em>frecuentes</em></h2>
+      %%FAQ%%
+      <p class="upd">Actualizado: 15 de diciembre de 2026</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <p><a href="/">El método</a> · <a href="/books/">La biblioteca</a> · <a href="/books/aptitude-tests.html">Libros de psicotécnicos</a> · <a href="/privacy.html">Privacidad</a></p>
+    <p>¿Preparas una oposición? Controlador aéreo: <a href="https://www.atco.academy" rel="noopener">atco.academy</a> · Policía Nacional: <a href="https://policia.academy" rel="noopener">policia.academy</a></p>
+  </footer>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('quiz'); if(!box) return;
+  var qs=[].slice.call(box.querySelectorAll('.q')), bar=document.getElementById('qbar'), res=document.getElementById('qres');
+  var FAMS=%%FAMS%%, TIPS=%%TIPS%%, got=[];
+  box.classList.add('js'); bar.hidden=false;
+  qs.forEach(function(){ bar.appendChild(document.createElement('i')); });
+  var ticks=bar.children;
+  qs.forEach(function(q,idx){
+    var d=q.querySelector('details.sol'), fb=document.createElement('div');
+    fb.className='fb'; fb.hidden=true; fb.setAttribute('aria-live','polite');
+    var exp=d.querySelector('.exp').innerHTML; d.parentNode.removeChild(d); q.appendChild(fb);
+    var nx=document.createElement('button'); nx.type='button'; nx.className='btn next'; nx.hidden=true;
+    nx.textContent= idx<qs.length-1 ? 'Siguiente →' : 'Ver mi resultado →'; q.appendChild(nx);
+    var opts=[].slice.call(q.querySelectorAll('.opt'));
+    opts.forEach(function(b){ b.addEventListener('click',function(){
+      if(q.getAttribute('data-done')) return; q.setAttribute('data-done','1');
+      var k=+q.getAttribute('data-key'), i=+b.getAttribute('data-i'), ok=i===k;
+      got[idx]=ok; opts[k].classList.add('ok'); if(!ok) b.classList.add('ko');
+      opts.forEach(function(o){ o.setAttribute('aria-disabled','true'); });
+      fb.innerHTML='<span class="v '+(ok?'ok':'ko')+'">'+(ok?'Correcto':'Fallo')+'</span>'+exp;
+      fb.hidden=false; nx.hidden=false; ticks[idx].className=ok?'ok':'ko';
+    }); });
+    nx.addEventListener('click',function(){ show(idx+1); });
+  });
+  function show(i){
+    qs.forEach(function(q,j){ q.hidden= j!==i; });
+    if(i<qs.length){ ticks[i].className=ticks[i].className||'now'; }
+    else results();
+    var top=box.parentNode.getBoundingClientRect().top; if(top<0) box.parentNode.scrollIntoView({behavior:'smooth'});
+  }
+  function results(){
+    var tot=0, by={}, order=[];
+    qs.forEach(function(q,j){ var f=q.getAttribute('data-fam'); if(!by[f]){ by[f]=[0,0]; order.push(f); } by[f][1]++; if(got[j]){ by[f][0]++; tot++; } });
+    var worst=null; order.forEach(function(f){ if(by[f][0]<by[f][1] && (worst===null || by[f][0]/by[f][1] < by[worst][0]/by[worst][1])) worst=f; });
+    var h='<p class="eyebrow">Tu resultado</p><h3>'+tot+' de '+qs.length+'</h3>';
+    order.forEach(function(f){ h+='<div class="fam"><span>'+FAMS[f]+'</span><span class="n">'+by[f][0]+'/'+by[f][1]+'</span><span class="bar"><i style="width:'+(100*by[f][0]/by[f][1])+'%"></i></span></div>'; });
+    h+= worst ? '<p><b>Empieza por: '+FAMS[worst].toLowerCase()+'.</b> La próxima vez, '+TIPS[worst]+' Es la familia que más puntos te puede dar ahora mismo.</p>'
+              : '<p><b>Ningún fallo.</b> El siguiente rival es el reloj: entrena con exámenes cronometrados.</p>';
+    h+='<div class="actions" style="margin-top:20px"><a class="btn" href="#libros">Libros por oposición →</a><a class="btn ghost" href="#apps">Apps para entrenar</a><button type="button" class="btn ghost" id="again">Repetir el test</button></div>';
+    res.innerHTML=h; res.hidden=false; box.classList.add('done');
+    document.getElementById('again').addEventListener('click',function(){ location.hash='test'; location.reload(); });
+  }
+  show(0);
+})();
+</script>
+</body>
+</html>

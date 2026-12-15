@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Test psicotécnico gratis y método para preparar psicotécnicos de oposiciones · Aristotl.es</title>
+<meta name="description" content="Test psicotécnico gratis y sin registro: 12 preguntas con la corrección y el patrón de cada una. Libros por oposición (Policía Nacional, Guardia Civil, ENAIRE, Auxiliar Administrativo) y apps." />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#FFFFFF" />
+<link rel="canonical" href="https://aristotl.es/psicotecnicos/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Aristotl.es" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:url" content="https://aristotl.es/psicotecnicos/" />
+<meta property="og:title" content="Test psicotécnico gratis · Aristotl.es" />
+<meta property="og:description" content="12 preguntas sin registro, con el patrón de cada una explicado. Y el método, los libros y las apps para tu oposición." />
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css" />
+<style>
+[hidden]{display:none !important;}
+main,header{overflow-wrap:break-word;}
+.hero h1{font-size:clamp(42px,7.4vw,96px);}
+.brief{border:1px solid var(--ink);background:#fff;padding:20px 22px;margin:34px 0 0;max-width:760px;}
+.brief dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:17px;}
+.brief dt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);padding-top:5px;}
+.brief dd{margin:0;color:var(--ink-2);}
+.testbox{border:1px solid var(--ink);background:#fff;padding:clamp(16px,4vw,34px);margin-top:26px;}
+.quiz{list-style:none;margin:0;padding:0;}
+.q{padding:0 0 30px;margin:0 0 30px;border-bottom:1px solid var(--rule);}
+.quiz.js .q{border:none;margin:0;padding:0;}
+.q .qn{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 8px;}
+.q .qt{font-size:clamp(19px,2.4vw,23px);line-height:1.4;margin:0 0 14px;}
+.stem{font-family:var(--mono);font-size:clamp(20px,5.2vw,30px);letter-spacing:.04em;margin:0 0 18px;}
+.stem.figs{font-family:var(--serif);}
+.fig{max-width:100%;height:auto;display:block;}
+svg .cl{fill:none;stroke:var(--rule);stroke-width:1.5;}
+svg circle,svg rect:not(.cl),svg polygon{fill:var(--ink);}
+svg line{stroke:var(--ink);stroke-width:5;stroke-linecap:round;}
+svg text{font-family:var(--mono);font-size:24px;fill:var(--terra);}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.opts.long{grid-template-columns:1fr;}
+.opt{font:inherit;font-size:18px;color:var(--ink);text-align:left;background:#fff;border:1px solid var(--ink);padding:10px 14px;min-height:54px;display:flex;gap:12px;align-items:center;cursor:pointer;line-height:1.3;}
+.opt b{font-family:var(--mono);font-weight:500;font-size:12px;color:var(--ink-3);flex:none;}
+.opt svg{display:block;}
+.quiz.js .opt:hover{background:var(--paper-2);}
+.opt.ok{border-color:var(--c-avia);background:#E7F2EC;box-shadow:inset 0 0 0 1px var(--c-avia);}
+.opt.ko{border-color:var(--terra);background:var(--terra-soft);box-shadow:inset 0 0 0 1px var(--terra);}
+.quiz.done .opt{cursor:default;}
+.fb{margin-top:16px;padding:14px 16px;background:var(--paper-2);border-left:3px solid var(--terra);font-size:17px;}
+.fb p{margin:0;}
+.fb .v{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px;}
+.fb .v.ok{color:var(--c-avia);} .fb .v.ko{color:var(--terra);}
+.q .next{margin-top:16px;}
+.sol{margin-top:14px;font-size:17px;}
+.sol summary{cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--terra);}
+.qbar{display:flex;gap:3px;margin:0 0 20px;}
+.qbar i{flex:1;height:6px;background:var(--rule);}
+.qbar i.ok{background:var(--c-avia);} .qbar i.ko{background:var(--terra);} .qbar i.now{background:var(--ink);}
+.res h3{font-size:clamp(40px,8vw,64px);margin:0 0 6px;}
+.fam{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin:18px 0;font-size:17px;}
+.fam .bar{grid-column:1 / -1;height:6px;background:var(--rule);}
+.fam .bar i{display:block;height:100%;background:var(--terra);}
+.fam .n{font-family:var(--mono);font-size:13px;}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:26px;}
+.cols .card h3{font-size:28px;}
+.cols .card p+p{margin-top:10px;}
+.cols .card ul{margin:10px 0 0;padding-left:18px;color:var(--ink-2);font-size:17px;}
+.coll h3{font-size:clamp(28px,4vw,40px);margin:0 0 8px;}
+.coll .lang a{color:var(--terra);}
+.book .links a{background:#fff;}
+.faq{border-top:1px solid var(--rule);padding:14px 0;}
+.faq summary{cursor:pointer;font-family:var(--display);font-size:clamp(22px,3vw,27px);line-height:1.2;}
+.faq p{color:var(--ink-2);margin:10px 0 0;max-width:42em;}
+.upd{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink-3);margin-top:18px;}
+@media (max-width:520px){
+  .brief dl{grid-template-columns:1fr;gap:2px;}
+  .brief dd{margin-bottom:10px;}
+  .opt{padding:10px 12px;}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Test psicotécnico gratis y método para preparar psicotécnicos de oposiciones", "url": "https://aristotl.es/psicotecnicos/", "inLanguage": "es-ES", "isAccessibleForFree": true, "dateModified": "2026-12-15", "isPartOf": {"@type": "WebSite", "name": "Aristotl.es", "url": "https://aristotl.es/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Dónde puedo hacer un test psicotécnico gratis y sin registrarme?", "acceptedAnswer": {"@type": "Answer", "text": "En esta misma página: 12 preguntas de series numéricas, series de letras, analogías, razonamiento lógico y figuras, con la corrección y el patrón de cada una. No pide cuenta ni email y no guarda tus respuestas. Si preparas controlador aéreo, ATCO Academy publica cada día un simulacro ENAIRE gratis y sin registro en atco.academy/simulacro-enaire, con un bloque de 15 preguntas de psicotécnico."}}, {"@type": "Question", "name": "¿Qué tipos de preguntas tiene un psicotécnico de oposiciones?", "acceptedAnswer": {"@type": "Answer", "text": "Casi siempre las mismas familias: series numéricas y de letras, analogías, razonamiento lógico (silogismos, ordenar personas o datos), figuras y matrices, cálculo sin calculadora, visión espacial (cubos, giros, desplegables) y pruebas de atención. Cada convocatoria decide qué tipos entran y cuánto tiempo hay, así que lee siempre sus bases."}}, {"@type": "Question", "name": "¿Qué libros de psicotécnicos hay para cada oposición?", "acceptedAnswer": {"@type": "Answer", "text": "En Amazon.es: Psicotécnicos ENAIRE para controlador aéreo (1 · El método, 2 · Entrenamiento, 3 · Exámenes), Psicotécnicos Policía Nacional para la Escala Básica (los mismos tres libros), Psicotécnicos Guardia Civil (1 · El método) y Psicotécnicos Auxiliar Administrativo del Estado (El método, Entrenamiento y Exámenes). También hay libros de psicotécnicos en inglés, francés, alemán e italiano."}}, {"@type": "Question", "name": "¿Cuánto cuesta preparar los psicotécnicos con este método?", "acceptedAnswer": {"@type": "Answer", "text": "El test de esta página es gratis. Cada libro de Psicotécnicos ENAIRE cuesta 25,99 €; el precio de los demás libros aparece en Amazon. En ATCO Academy el temario es gratis y sin tarjeta si sigues el camino, y los psicotécnicos forman parte de Premium: 24,99 € al mes, 149 € al año o 249 € de por vida. En Policía Academy el temario es gratis y los psicotécnicos están en la sección Premium, desde 9,99 € al mes o 89,99 € al año."}}, {"@type": "Question", "name": "¿Hay alguna app para preparar los psicotécnicos?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, dos, según la oposición: ATCO Academy para controlador aéreo de ENAIRE y Policía Academy para la Escala Básica de Policía Nacional. Las dos funcionan en iPhone, Android y navegador, explican la lógica de cada tipo con lecciones cortas y generan ejercicios nuevos cada vez, cada uno con su resolución. Para Guardia Civil y Auxiliar Administrativo del Estado están los libros."}}, {"@type": "Question", "name": "¿En qué se diferencia este método de hacer muchos test?", "acceptedAnswer": {"@type": "Answer", "text": "Hacer test sin entenderlos consolida los errores. El método pone nombre a cada patrón (diferencias crecientes, series intercaladas, operación compuesta…), lo practica en sesiones cortas cada día, explica cada fallo y lo repite con un ejercicio distinto del mismo patrón, y vuelve a él semanas después. Por eso este test no se limita a decirte si acertaste: te dice qué patrón era y cómo verlo."}}, {"@type": "Question", "name": "¿Sirve para los psicotécnicos de otras oposiciones o de empresas?", "acceptedAnswer": {"@type": "Answer", "text": "Las familias de preguntas se repiten en muchas oposiciones y procesos de selección, así que el test y el método sirven como entrenamiento general. Los libros por oposición se ajustan al formato de cada una; para procesos en otros idiomas hay libros en inglés, francés, alemán e italiano."}}, {"@type": "Question", "name": "¿Quién hace los libros y las apps?", "acceptedAnswer": {"@type": "Answer", "text": "Pierre, controlador en el SDP de Barajas (Servicio de Dirección de Plataforma). ATCO Academy y Policía Academy son plataformas independientes, sin relación con ENAIRE ni con la Dirección General de la Policía."}}]}</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav">
+    <a href="/" class="brand">aristotl<i>.es</i></a>
+    <div class="navlinks">
+      <a href="#test">Test gratis</a>
+      <a href="#libros">Libros</a>
+      <a href="#apps">Apps</a>
+      <a href="/">El método</a>
+    </div>
+  </nav>
+  <div class="meander"></div>
+
+  <header class="hero solo" style="padding-bottom:20px">
+    <p class="eyebrow">Psicotécnicos · oposiciones y procesos de selección</p>
+    <h1>Test psicotécnico gratis, <em>y el método para prepararlo</em></h1>
+    <p class="sub">12 preguntas sin cuenta ni email: series numéricas, series de letras, analogías, razonamiento lógico y figuras. Cada corrección nombra el patrón, porque un psicotécnico se aprueba reconociendo patrones, no adivinando.</p>
+    <div class="actions" style="margin-top:26px">
+      <a class="btn" href="#test">Hacer el test →</a>
+      <a class="btn ghost" href="#libros">Libros por oposición</a>
+    </div>
+    <div class="brief">
+      <dl>
+        <dt>Qué es</dt><dd>Un test psicotécnico gratis de 12 preguntas que se corrige al momento, explica cada respuesta y al final te dice qué familia de preguntas te cuesta más.</dd>
+        <dt>Para quién</dt><dd>Opositores a Policía Nacional, Guardia Civil, controlador aéreo (ENAIRE) y Auxiliar Administrativo del Estado, y cualquiera que prepare un psicotécnico de selección.</dd>
+        <dt>Libros</dt><dd>Colecciones por oposición en Amazon.es: el método, el entrenamiento y los exámenes.</dd>
+        <dt>Apps</dt><dd>ATCO Academy (controlador aéreo, ENAIRE) y Policía Academy (Policía Nacional): lecciones por tipo de prueba y ejercicios generados sin límite.</dd>
+        <dt>Precio</dt><dd>Test gratis. Libros de Psicotécnicos ENAIRE a 25,99 €. Psicotécnicos en la app: ATCO Academy Premium desde 24,99 € al mes; Policía Academy Premium desde 9,99 € al mes.</dd>
+      </dl>
+    </div>
+  </header>
+</div>
+
+<section id="test">
+  <div class="wrap chap">
+    <div class="letter">Α<small>El test</small></div>
+    <div>
+      <h2>12 preguntas, <em>un patrón en cada una</em></h2>
+      <p class="sub">Unos diez minutos. Sin reloj: aquí lo que importa es ver el patrón. Las letras se cuentan con el abecedario español, Ñ incluida.</p>
+      <div class="testbox">
+        <div class="qbar" id="qbar" hidden></div>
+        <ol class="quiz" id="quiz"><li class="q" id="q1" data-key="2" data-fam="num"><p class="qn">Pregunta 1 de 12 · Serie numérica</p><p class="qt">¿Qué número sigue?</p><div class="stem">2, 5, 10, 17, 26, ?</div><div class="opts"><button type="button" class="opt" data-i="0"><b>A</b><span>35</span></button><button type="button" class="opt" data-i="1"><b>B</b><span>36</span></button><button type="button" class="opt" data-i="2"><b>C</b><span>37</span></button><button type="button" class="opt" data-i="3"><b>D</b><span>39</span></button></div><details class="sol"><summary>Ver la solución</summary><div class="exp"><p><b>Respuesta C. Patrón: Diferencias crecientes.</b> Resta cada número del anterior: +3, +5, +7, +9. Las diferencias suben de 2 en 2, así que toca +11: 26 + 11 = 37. Si las diferencias no son iguales, mira las diferencias de las diferencias.</p></div></details></li><li class="q" id="q2" data-key="1" data-fam="let"><p class="qn">Pregunta 2 de 12 · Serie de letras</p><p class="qt">¿Qué letra sigue?</p><div class="stem">A, B, D, G, ?</div><div class="opts"><button type="button" class="opt" data-i="0"><b>A</b><span>J</span></button><button type="button" class="opt" data-i="1"><b>B</b><span>K</span></button><button type="button" class="opt" data-i="2"><b>C</b><span>L</span></button><button type="button" class="opt" data-i="3"><b>D</b><span>H</span></button></div><details class="sol"><summary>Ver la solución</summary><div class="exp"><p><b>Respuesta B. Patrón: Saltos que crecen en el abecedario.</b> Pasa las letras a su posición (A = 1, B = 2, D = 4, G = 7): +1, +2, +3. El siguiente salto es +4: G + 4 = K. Escribir las posiciones encima es más rápido y más seguro que contar con los dedos.</p></div></details></li><li class="q" id="q3" data-key="2" data-fam="ana"><p class="qn">Pregunta 3 de 12 · Analogía</p><p class="qt">Libro es a leer como cuchillo es a…</p><div class="opts"><button type="button" class="opt" data-i="0"><b>A</b><span>cocina</span></button><button type="button" class="opt" data-i="1"><b>B</b><span>tenedor</span></button><button type="button" class="opt" data-i="2"><b>C</b><span>cortar</span></button><button type="button" class="opt" data-i="3"><b>D</b><span>afilado</span></button></div><details class="sol"><summary>Ver la solución</summary><div class="exp"><p><b>Respuesta C. Patrón: Objeto y función.</b> Di la relación con una frase antes de mirar las opciones: «un libro sirve para leer». Aplica la misma frase: un cuchillo sirve para cortar. La cocina es dónde está, el tenedor es otro cubierto y «afilado» es una cualidad: ninguna cumple la frase.</p></div></details></li><li class="q" id="q4" data-key="3" data-fam="fig"><p class="qn">Pregunta 4 de 12 · Matriz de figuras</p><p class="qt">¿Qué figura falta en la casilla vacía?</p><div class="stem figs"><svg class="fig" viewBox="-1 -1 194 194" width="194" height="194" role="img" aria-label="Matriz de 3 por 3. Filas: un círculo, dos círculos, tres círculos; un cuadrado, dos cuadrados, tres cuadrados; un triángulo, dos triángulos, vacía"><rect class="cl" x="0" y="0" width="64" height="64" /><circle cx="32.0" cy="32.0" r="6.5" /><rect class="cl" x="64" y="0" width="64" height="64" /><circle cx="83.16666666666667" cy="32.0" r="6.5" /><circle cx="108.83333333333333" cy="32.0" r="6.5" /><rect class="cl" x="128" y="0" width="64" height="64" /><circle cx="140.75" cy="32.0" r="6.5" /><circle cx="160.0" cy="32.0" r="6.5" /><circle cx="179.25" cy="32.0" r="6.5" /><rect class="cl" x="0" y="64" width="64" height="64" /><rect x="25.5" y="89.5" width="13" height="13" /><rect class="cl" x="64" y="64" width="64" height="64" /><rect x="76.66666666666667" y="89.5" width="13" height="13" /><rect x="102.33333333333333" y="89.5" width="13" height="13" /><rect class="cl" x="128" y="64" width="64" height="64" /><rect x="134.25" y="89.5" width="13" height="13" /><rect x="153.5" y="89.5" width="13" height="13" /><rect x="172.75" y="89.5" width="13" height="13" /><rect class="cl" x="0" y="128" width="64" height="64" /><polygon points="32.0,153.5 38.5,166.5 25.5,166.5" /><rect class="cl" x="64" y="128" width="64" height="64" /><polygon points="83.16666666666667,153.5 89.66666666666667,166.5 76.66666666666667,166.5" /><polygon points="108.83333333333333,153.5 115.33333333333333,166.5 102.33333333333333,166.5" /><rect class="cl" x="128" y="128" width="64" height="64" /><text x="160.0" y="168.0" text-anchor="middle">?</text></svg></div><div class="opts"><button type="button" class="opt" data-i="0"><b>A</b><span><svg viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="dos triángulos"><polygon points="19.166666666666664,25.5 25.666666666666664,38.5 12.666666666666664,38.5" /><polygon points="44.83333333333333,25.5 51.33333333333333,38.5 38.33333333333333,38.5" /></svg></span></button><button type="button" class="opt" data-i="1"><b>B</b><span><svg viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="tres cuadrados"><rect x="6.25" y="25.5" width="13" height="13" /><rect x="25.5" y="25.5" width="13" height="13" /><rect x="44.75" y="25.5" width="13" height="13" /></svg></span></button><button type="button" class="opt" data-i="2"><b>C</b><span><svg viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="tres círculos"><circle cx="12.75" cy="32.0" r="6.5" /><circle cx="32.0" cy="32.0" r="6.5" /><circle cx="51.25" cy="32.0" r="6.5" /></svg></span></button><button type="button" class="opt" data-i="3"><b>D</b><span><svg viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="tres triángulos"><polygon points="12.75,25.5 19.25,38.5 6.25,38.5" /><polygon points="32.0,25.5 38.5,38.5 25.5,38.5" /><polygon points="51.25,25.5 57.75,38.5 44.75,38.5" /></svg></span></button></div><details class="sol"><summary>Ver la solución</summary><div class="exp"><p><b>Respuesta D. Patrón: Dos reglas cruzadas: fila y columna.</b> Lee la matriz por filas y por columnas, cada una por separado. En cada fila se repite la forma (círculos, cuadrados, triángulos); en cada columna se repite la cantidad (1, 2, 3). La casilla vacía está en la fila de los triángulos y en la columna del 3: tres triángulos.</p></div></details></li><li class="q" id="q5" data-key="0" data-fam="num"><p class="qn">Pregunta 5 de 12 · Serie numérica</p><p class="qt">¿Qué número sigue?</p><div class="stem">4, 20, 7, 17, 10, 14, ?</div><div class="opts"><button type="button" class="opt" data-i="0"><b>A</b><span>13</span></button><button type="button" class="opt" data-i="1"><b>B</b><span>11</span></button><button type="button" class="opt" data-i="2"><b>C</b><span>16</span></button><button type="button" class="opt" data-i="3"><b>D</b><span>12</span></button></div><details class="sol"><summary>Ver la solución</summary><div class="exp"><p><b>Respuesta A. Patrón: Dos series intercaladas.</b> Cuando una serie sube y baja a saltos, sepárala en posiciones impares y pares. Impares: 4, 7, 10 (+3). Pares: 20, 17, 14 (−3). El hueco es impar: 10 + 3 = 13.</p></div></details></li><li class="q" id="q6" data-key="1" data-fam="log"><p class="qn">Pregunta 6 de 12 · Razonamiento lógico</p><p class="qt">Todos los zorpos son brillantes. Nada que sea brillante es pesado. ¿Qué se deduce con seguridad?</p><div class="opts long"><button type="button" class="opt" data-i="0"><b>A</b><span>Algunos zorpos son pesados.</span></button><button type="button" class="opt" data-i="1"><b>B</b><span>Ningún zorpo es pesado.</span></button><button type="button" class="opt" data-i="2"><b>C</b><span>Todo lo pesado es un zorpo.</span></button><button type="button" class="opt" data-i="3"><b>D</b><span>Algunas cosas brillantes no son zorpos.</span></button></div><details class="sol"><summary>Ver la solución</summary><div class="exp"><p><b>Respuesta B. Patrón: Silogismo: encadenar «todos» y «ninguno».</b> Dibuja círculos: los zorpos están dentro de lo brillante, y lo brillante no toca lo pesado. Por tanto ningún zorpo puede ser pesado. La última opción puede ser cierta, pero no es segura: quizá todo lo brillante sea zorpo. La palabra inventada está a propósito: obliga a razonar con la forma, no con lo que sabes del mundo.</p></div></details></li><li class="q" id="q7" data-key="3" data-fam="let"><p class="qn">Pregunta 7 de 12 · Serie de letras</p><p class="qt">¿Qué letra sigue?</p><div class="stem">M, Ñ, P, R, ?</div><div class="opts"><button type="button" class="opt" data-i="0"><b>A</b><span>S</span></button><button type="button" class="opt" data-i="1"><b>B</b><span>U</span></button><button type="button" class="opt" data-i="2"><b>C</b><span>Q</span></button><button type="button" class="opt" data-i="3"><b>D</b><span>T</span></button></div><details class="sol"><summary>Ver la solución</summary><div class="exp"><p><b>Respuesta D. Patrón: Salto fijo contando la Ñ.</b> Con el abecedario español (27 letras, con Ñ) cada paso se salta una letra: M (N) Ñ (O) P (Q) R (S) T. Si olvidas la Ñ, el primer salto ya no encaja. Mira siempre si el enunciado cuenta con la Ñ: aquí aparece en la serie.</p></div></details></li><li class="q" id="q8" data-key="1" data-fam="fig"><p class="qn">Pregunta 8 de 12 · Serie de figuras</p><p class="qt">La flecha gira siempre lo mismo. ¿Cómo quedará en la casilla vacía?</p><div class="stem figs"><svg class="fig" viewBox="-1 -1 302 62" width="302" height="62" role="img" aria-label="Flechas: hacia arriba, arriba a la derecha, hacia la derecha, abajo a la derecha, y una casilla vacía"><rect class="cl" x="0" y="0" width="60" height="60" /><g transform="translate(0 0) rotate(0 30 30)"><line x1="30" y1="47" x2="30" y2="18" /><polygon points="30,9 22,21 38,21" /></g><rect class="cl" x="60" y="0" width="60" height="60" /><g transform="translate(60 0) rotate(45 30 30)"><line x1="30" y1="47" x2="30" y2="18" /><polygon points="30,9 22,21 38,21" /></g><rect class="cl" x="120" y="0" width="60" height="60" /><g transform="translate(120 0) rotate(90 30 30)"><line x1="30" y1="47" x2="30" y2="18" /><polygon points="30,9 22,21 38,21" /></g><rect class="cl" x="180" y="0" width="60" height="60" /><g transform="translate(180 0) rotate(135 30 30)"><line x1="30" y1="47" x2="30" y2="18" /><polygon points="30,9 22,21 38,21" /></g><rect class="cl" x="240" y="0" width="60" height="60" /><text x="270.0" y="38.0" text-anchor="middle">?</text></svg></div><div class="opts"><button type="button" class="opt" data-i="0"><b>A</b><span><svg viewBox="0 0 60 60" width="60" height="60" role="img" aria-label="Flecha abajo a la izquierda"><g transform="translate(0 0) rotate(225 30 30)"><line x1="30" y1="47" x2="30" y2="18" /><polygon points="30,9 22,21 38,21" /></g></svg></span></button><button type="button" class="opt" data-i="1"><b>B</b><span><svg viewBox="0 0 60 60" width="60" height="60" role="img" aria-label="Flecha hacia abajo"><g transform="translate(0 0) rotate(180 30 30)"><line x1="30" y1="47" x2="30" y2="18" /><polygon points="30,9 22,21 38,21" /></g></svg></span></button><button type="button" class="opt" data-i="2"><b>C</b><span><svg viewBox="0 0 60 60" width="60" height="60" role="img" aria-label="Flecha hacia la derecha"><g transform="translate(0 0) rotate(90 30 30)"><line x1="30" y1="47" x2="30" y2="18" /><polygon points="30,9 22,21 38,21" /></g></svg></span></button><button type="button" class="opt" data-i="3"><b>D</b><span><svg viewBox="0 0 60 60" width="60" height="60" role="img" aria-label="Flecha hacia arriba"><g transform="translate(0 0) rotate(0 30 30)"><line x1="30" y1="47" x2="30" y2="18" /><polygon points="30,9 22,21 38,21" /></g></svg></span></button></div><details class="sol"><summary>Ver la solución</summary><div class="exp"><p><b>Respuesta B. Patrón: Giro constante.</b> Mide el giro entre dos casillas seguidas: un octavo de vuelta (45°) en el sentido de las agujas del reloj. Después de «abajo a la derecha», el siguiente octavo de vuelta la deja mirando hacia abajo. Sigue un solo elemento, la punta, y no la figura entera.</p></div></details></li><li class="q" id="q9" data-key="3" data-fam="num"><p class="qn">Pregunta 9 de 12 · Serie numérica</p><p class="qt">¿Qué número sigue?</p><div class="stem">3, 7, 15, 31, ?</div><div class="opts"><button type="button" class="opt" data-i="0"><b>A</b><span>62</span></button><button type="button" class="opt" data-i="1"><b>B</b><span>47</span></button><button type="button" class="opt" data-i="2"><b>C</b><span>64</span></button><button type="button" class="opt" data-i="3"><b>D</b><span>63</span></button></div><details class="sol"><summary>Ver la solución</summary><div class="exp"><p><b>Respuesta D. Patrón: Operación compuesta: ×2 + 1.</b> Las diferencias (+4, +8, +16) se duplican: es la señal de una multiplicación escondida. Cada número es el anterior ×2 + 1: 31 × 2 + 1 = 63. El 62 es la trampa para quien solo ve el ×2.</p></div></details></li><li class="q" id="q10" data-key="0" data-fam="log"><p class="qn">Pregunta 10 de 12 · Razonamiento lógico</p><p class="qt">Ana es más alta que Bea. Carla es más baja que Bea. Dani es más alta que Ana. ¿Quién es la segunda más alta?</p><div class="opts"><button type="button" class="opt" data-i="0"><b>A</b><span>Ana</span></button><button type="button" class="opt" data-i="1"><b>B</b><span>Bea</span></button><button type="button" class="opt" data-i="2"><b>C</b><span>Carla</span></button><button type="button" class="opt" data-i="3"><b>D</b><span>Dani</span></button></div><details class="sol"><summary>Ver la solución</summary><div class="exp"><p><b>Respuesta A. Patrón: Ordenar en una línea.</b> No lo resuelvas de cabeza: dibuja una línea y coloca a cada persona según la lees. Dani &gt; Ana &gt; Bea &gt; Carla. La segunda es Ana.</p></div></details></li><li class="q" id="q11" data-key="2" data-fam="let"><p class="qn">Pregunta 11 de 12 · Serie combinada</p><p class="qt">¿Qué sigue?</p><div class="stem">C2, F4, I6, ?</div><div class="opts"><button type="button" class="opt" data-i="0"><b>A</b><span>K8</span></button><button type="button" class="opt" data-i="1"><b>B</b><span>L9</span></button><button type="button" class="opt" data-i="2"><b>C</b><span>L8</span></button><button type="button" class="opt" data-i="3"><b>D</b><span>M8</span></button></div><details class="sol"><summary>Ver la solución</summary><div class="exp"><p><b>Respuesta C. Patrón: Dos series en paralelo.</b> Separa letras y números. Letras: C, F, I avanzan de 3 en 3, luego L. Números: 2, 4, 6 suben de 2 en 2, luego 8. Respuesta: L8. Resolver cada mitad por su lado evita mezclar las reglas.</p></div></details></li><li class="q" id="q12" data-key="0" data-fam="ana"><p class="qn">Pregunta 12 de 12 · Analogía</p><p class="qt">ABC es a CBA como LMN es a…</p><div class="opts"><button type="button" class="opt" data-i="0"><b>A</b><span>NML</span></button><button type="button" class="opt" data-i="1"><b>B</b><span>MLN</span></button><button type="button" class="opt" data-i="2"><b>C</b><span>NLM</span></button><button type="button" class="opt" data-i="3"><b>D</b><span>LNM</span></button></div><details class="sol"><summary>Ver la solución</summary><div class="exp"><p><b>Respuesta A. Patrón: Transformación: orden inverso.</b> Describe qué le pasa a la primera pareja: las mismas letras, en orden inverso. Aplica exactamente eso a LMN: NML.</p></div></details></li></ol>
+        <div class="res" id="qres" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tint" id="metodo">
+  <div class="wrap chap">
+    <div class="letter">Β<small>El método</small></div>
+    <div>
+      <h2>Cuatro pasos, <em>aplicados al psicotécnico</em></h2>
+      <p class="sub">Es el mismo método de todos los libros de esta web, inspirado en cómo enseñaba Aristóteles. En un psicotécnico encaja especialmente bien, porque cada tipo de pregunta esconde una familia corta de patrones.</p>
+      <div class="moves">
+        <div class="move"><div class="n">I</div><div><h3>Nombra el patrón</h3><p>Diferencias crecientes, series intercaladas, operación compuesta, giro constante… Con nombre, un patrón se reconoce en segundos; sin él, cada pregunta parece nueva.</p></div>
+          <div class="specimen"><span class="lab">Del test · pregunta 9</span>3, 7, 15, 31, ?<br><span class="mono" style="color:var(--terra)">Diferencias +4, +8, +16 → se duplican → ×2 + 1 → 63</span></div></div>
+        <div class="move"><div class="n">II</div><div><h3>Un poco cada día</h3><p>Veinte minutos diarios de un mismo tipo rinden más que una tarde entera de test variados. Primero un patrón, luego el siguiente.</p></div>
+          <div class="specimen"><span class="lab">Una semana tipo</span>Lunes series numéricas · martes letras · miércoles lógica · jueves figuras · viernes repaso de fallos · fin de semana, un examen con reloj</div></div>
+        <div class="move"><div class="n">III</div><div><h3>Explícalo en voz alta</h3><p>Si puedes decir la regla en una frase («impares +3, pares −3»), la tienes. Si no, aún estás adivinando.</p></div>
+          <div class="specimen"><span class="lab">Del test · pregunta 5</span>4, 20, 7, 17, 10, 14, ?<br><span class="mono" style="color:var(--terra)">«Dos series: una sube de 3, otra baja de 3» → 13</span></div></div>
+        <div class="move"><div class="n">IV</div><div><h3>Corrige y repite</h3><p>Cada fallo se explica, y se repite con otro ejercicio del mismo patrón, no con el mismo. Semanas después, una segunda vuelta lo fija.</p></div>
+          <div class="specimen"><span class="lab">Después del test</span>Tu familia más floja es tu plan de mañana. Al terminar te decimos cuál es.</div></div>
+      </div>
+      <p class="muted" style="margin-top:26px;max-width:40em">El formato del psicotécnico cambia de una convocatoria a otra: número de preguntas, tiempo, si los errores restan. Lee siempre las bases de la tuya. Los patrones, en cambio, son casi siempre los mismos.</p>
+    </div>
+  </div>
+</section>
+
+<section id="libros">
+  <div class="wrap chap">
+    <div class="letter">Γ<small>Los libros</small></div>
+    <div>
+      <h2>Un libro para cada <em>oposición</em></h2>
+      <p class="sub">Cada colección sigue el mismo orden: el método (qué mirar en cada tipo), el entrenamiento (baterías por niveles) y los exámenes (pruebas completas con reloj). Todos los ejercicios llevan su solución explicada.</p>
+      <div class="coll"><p class="lang">Controlador aéreo · ENAIRE · app: <a href="https://www.atco.academy" rel="noopener">atco.academy</a></p><h3>Psicotécnicos ENAIRE</h3><p class="muted small" style="max-width:40em">La lógica de cada tipo de prueba, baterías por tipo y exámenes ómnibus cronometrados. La app y los libros cubren series, dominó y relojes, cubos, espejos, tangram, cálculo, matrices, memoria, comprensión de textos y fatiga visual. 25,99 € cada libro.</p><div class="books"><div class="book"><div class="cover has"><img src="/books/covers/B0HKFW2YV7.jpg" alt="Psicotécnicos ENAIRE: 1 · El método" loading="lazy" width="400" height="600" /></div><div class="t">1 · El método</div><div class="links"><a href="https://www.amazon.es/dp/B0HKFW2YV7" target="_blank" rel="noopener">Ver en Amazon</a><a class="free" href="https://www.atco.academy/suplemento?libro=psico1" rel="noopener">Suplemento gratis</a></div></div><div class="book"><div class="cover has"><img src="/books/covers/B0HKFYSCHH.jpg" alt="Psicotécnicos ENAIRE: 2 · Entrenamiento" loading="lazy" width="400" height="600" /></div><div class="t">2 · Entrenamiento</div><div class="links"><a href="https://www.amazon.es/dp/B0HKFYSCHH" target="_blank" rel="noopener">Ver en Amazon</a><a class="free" href="https://www.atco.academy/suplemento?libro=psico2" rel="noopener">Suplemento gratis</a></div></div><div class="book"><div class="cover has"><img src="/books/covers/B0HLD4PDR5.jpg" alt="Psicotécnicos ENAIRE: 3 · Exámenes" loading="lazy" width="400" height="600" /></div><div class="t">3 · Exámenes</div><div class="links"><a href="https://www.amazon.es/dp/B0HLD4PDR5" target="_blank" rel="noopener">Ver en Amazon</a><a class="free" href="https://www.atco.academy/suplemento?libro=psico3" rel="noopener">Suplemento gratis</a></div></div></div></div><div class="coll"><p class="lang">Policía Nacional · Escala Básica · app: <a href="https://policia.academy" rel="noopener">policia.academy</a></p><h3>Psicotécnicos Policía Nacional</h3><p class="muted small" style="max-width:40em">Los 24 tipos de pregunta explicados, ejercicios por niveles y exámenes con el formato de las últimas promociones: un único ómnibus de 40 preguntas en el que los errores restan.</p><div class="books"><div class="book"><div class="cover has"><img src="/books/covers/policia-1.jpg" alt="Psicotécnicos Policía Nacional: 1 · El método" loading="lazy" width="400" height="600" /></div><div class="t">1 · El método</div><div class="links"><a href="https://www.amazon.es/dp/B0HMP6YNGY" target="_blank" rel="noopener">Ver en Amazon</a><a class="free" href="https://policia.academy/suplemento?libro=pn1" rel="noopener">Suplemento gratis</a></div></div><div class="book"><div class="cover has"><img src="/books/covers/policia-2.jpg" alt="Psicotécnicos Policía Nacional: 2 · Entrenamiento" loading="lazy" width="400" height="600" /></div><div class="t">2 · Entrenamiento</div><div class="links"><a href="https://www.amazon.es/dp/B0HMNYKFYT" target="_blank" rel="noopener">Ver en Amazon</a><a class="free" href="https://policia.academy/suplemento?libro=pn2" rel="noopener">Suplemento gratis</a></div></div><div class="book"><div class="cover has"><img src="/books/covers/policia-3.jpg" alt="Psicotécnicos Policía Nacional: 3 · Exámenes" loading="lazy" width="400" height="600" /></div><div class="t">3 · Exámenes</div><div class="links"><a href="https://www.amazon.es/dp/B0HNGPM8VG" target="_blank" rel="noopener">Ver en Amazon</a><a class="free" href="https://policia.academy/suplemento?libro=pn3" rel="noopener">Suplemento gratis</a></div></div></div></div><div class="coll"><p class="lang">Guardia Civil · Cabos y Guardias</p><h3>Psicotécnicos Guardia Civil</h3><p class="muted small" style="max-width:40em">Las pruebas de aptitudes intelectuales, paso a paso.</p><div class="books"><div class="book"><div class="cover has"><img src="/books/covers/B0HNH62JGJ.jpg" alt="Psicotécnicos Guardia Civil: 1 · El método" loading="lazy" width="400" height="600" /></div><div class="t">1 · El método</div><div class="links"><a href="https://www.amazon.es/dp/B0HNH62JGJ" target="_blank" rel="noopener">Ver en Amazon</a></div></div></div></div><div class="coll"><p class="lang">Auxiliar Administrativo del Estado · INAP</p><h3>Psicotécnicos Auxiliar Administrativo del Estado</h3><p class="muted small" style="max-width:40em">Tablas de datos, cálculo, series y codificación.</p><div class="books"><div class="book"><div class="cover has"><img src="/books/covers/B0HQX4M9TT.jpg" alt="Psicotécnicos Auxiliar Administrativo del Estado: El método" loading="lazy" width="400" height="600" /></div><div class="t">El método</div><div class="links"><a href="https://www.amazon.es/dp/B0HQX4M9TT" target="_blank" rel="noopener">Ver en Amazon</a></div></div><div class="book"><div class="cover has"><img src="/books/covers/B0HRS8NXFQ.jpg" alt="Psicotécnicos Auxiliar Administrativo del Estado: Entrenamiento" loading="lazy" width="400" height="600" /></div><div class="t">Entrenamiento</div><div class="links"><a href="https://www.amazon.es/dp/B0HRS8NXFQ" target="_blank" rel="noopener">Ver en Amazon</a></div></div><div class="book"><div class="cover has"><img src="/books/covers/B0HRSDJJCM.jpg" alt="Psicotécnicos Auxiliar Administrativo del Estado: Exámenes" loading="lazy" width="400" height="600" /></div><div class="t">Exámenes</div><div class="links"><a href="https://www.amazon.es/dp/B0HRSDJJCM" target="_blank" rel="noopener">Ver en Amazon</a></div></div></div></div>
+      <p class="muted" style="margin-top:30px">También en inglés, francés, alemán e italiano: <a href="/books/aptitude-tests.html" style="color:var(--terra)">todos los libros de psicotécnicos →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="tint" id="apps">
+  <div class="wrap chap">
+    <div class="letter">Δ<small>Las apps</small></div>
+    <div>
+      <h2>Para entrenar <em>cada día</em></h2>
+      <p class="sub">El papel sirve para simular el examen con lápiz y reloj. El volumen diario se lleva mejor en una app que genera ejercicios nuevos cada vez, así que nunca te aprendes las respuestas de memoria.</p>
+      <div class="cols">
+        <div class="card"><span class="num">Controlador aéreo · ENAIRE</span><h3>ATCO Academy</h3>
+          <p>Lecciones cortas que explican la lógica de cada tipo de prueba y ejercicios generados sin límite, cada uno con su resolución. Para avanzar en una lección hay que acertar 3 de 3.</p>
+          <ul><li>Temario gratis y sin tarjeta si sigues el camino</li><li>Psicotécnicos en Premium: 24,99 € al mes, 149 € al año o 249 € de por vida</li><li>Simulacro ENAIRE diario, gratis y sin registro: temario, psicotécnico e inglés</li><li>iPhone, Android y web</li></ul>
+          <div class="actions" style="margin-top:18px"><a class="btn small" href="https://www.atco.academy/psicotecnicos-enaire" rel="noopener">Psicotécnicos ENAIRE →</a><a class="btn small ghost" href="https://www.atco.academy/simulacro-enaire" rel="noopener">Simulacro de hoy</a></div></div>
+        <div class="card"><span class="num">Policía Nacional · Escala Básica</span><h3>Policía Academy</h3>
+          <p>Lecciones por tipo, de fácil a difícil, y tests con preguntas generadas cada vez, más matrices tipo CI y comprensión lectora con reloj.</p>
+          <ul><li>Temario gratis y sin tarjeta</li><li>Psicotécnicos en la sección Premium: desde 9,99 € al mes o 89,99 € al año</li><li>iOS, Android y navegador</li></ul>
+          <div class="actions" style="margin-top:18px"><a class="btn small" href="https://policia.academy/psicotecnicos-policia-nacional.html" rel="noopener">Psicotécnicos Policía →</a><a class="btn small ghost" href="https://policia.academy/precios.html" rel="noopener">Precios</a></div></div>
+      </div>
+      <p class="muted small" style="margin-top:22px;max-width:44em">Los libros y las dos apps son de Pierre, controlador en el SDP de Barajas (Servicio de Dirección de Plataforma). ATCO Academy y Policía Academy son plataformas independientes, sin relación con ENAIRE ni con la Dirección General de la Policía. Precios de las webs de cada app en diciembre de 2026.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap chap">
+    <div class="letter">Ε<small>Preguntas</small></div>
+    <div class="narrow">
+      <h2>Preguntas <em>frecuentes</em></h2>
+      <details class="faq"><summary>¿Dónde puedo hacer un test psicotécnico gratis y sin registrarme?</summary><p>En esta misma página: 12 preguntas de series numéricas, series de letras, analogías, razonamiento lógico y figuras, con la corrección y el patrón de cada una. No pide cuenta ni email y no guarda tus respuestas. Si preparas controlador aéreo, ATCO Academy publica cada día un simulacro ENAIRE gratis y sin registro en atco.academy/simulacro-enaire, con un bloque de 15 preguntas de psicotécnico.</p></details><details class="faq"><summary>¿Qué tipos de preguntas tiene un psicotécnico de oposiciones?</summary><p>Casi siempre las mismas familias: series numéricas y de letras, analogías, razonamiento lógico (silogismos, ordenar personas o datos), figuras y matrices, cálculo sin calculadora, visión espacial (cubos, giros, desplegables) y pruebas de atención. Cada convocatoria decide qué tipos entran y cuánto tiempo hay, así que lee siempre sus bases.</p></details><details class="faq"><summary>¿Qué libros de psicotécnicos hay para cada oposición?</summary><p>En Amazon.es: Psicotécnicos ENAIRE para controlador aéreo (1 · El método, 2 · Entrenamiento, 3 · Exámenes), Psicotécnicos Policía Nacional para la Escala Básica (los mismos tres libros), Psicotécnicos Guardia Civil (1 · El método) y Psicotécnicos Auxiliar Administrativo del Estado (El método, Entrenamiento y Exámenes). También hay libros de psicotécnicos en inglés, francés, alemán e italiano.</p></details><details class="faq"><summary>¿Cuánto cuesta preparar los psicotécnicos con este método?</summary><p>El test de esta página es gratis. Cada libro de Psicotécnicos ENAIRE cuesta 25,99 €; el precio de los demás libros aparece en Amazon. En ATCO Academy el temario es gratis y sin tarjeta si sigues el camino, y los psicotécnicos forman parte de Premium: 24,99 € al mes, 149 € al año o 249 € de por vida. En Policía Academy el temario es gratis y los psicotécnicos están en la sección Premium, desde 9,99 € al mes o 89,99 € al año.</p></details><details class="faq"><summary>¿Hay alguna app para preparar los psicotécnicos?</summary><p>Sí, dos, según la oposición: ATCO Academy para controlador aéreo de ENAIRE y Policía Academy para la Escala Básica de Policía Nacional. Las dos funcionan en iPhone, Android y navegador, explican la lógica de cada tipo con lecciones cortas y generan ejercicios nuevos cada vez, cada uno con su resolución. Para Guardia Civil y Auxiliar Administrativo del Estado están los libros.</p></details><details class="faq"><summary>¿En qué se diferencia este método de hacer muchos test?</summary><p>Hacer test sin entenderlos consolida los errores. El método pone nombre a cada patrón (diferencias crecientes, series intercaladas, operación compuesta…), lo practica en sesiones cortas cada día, explica cada fallo y lo repite con un ejercicio distinto del mismo patrón, y vuelve a él semanas después. Por eso este test no se limita a decirte si acertaste: te dice qué patrón era y cómo verlo.</p></details><details class="faq"><summary>¿Sirve para los psicotécnicos de otras oposiciones o de empresas?</summary><p>Las familias de preguntas se repiten en muchas oposiciones y procesos de selección, así que el test y el método sirven como entrenamiento general. Los libros por oposición se ajustan al formato de cada una; para procesos en otros idiomas hay libros en inglés, francés, alemán e italiano.</p></details><details class="faq"><summary>¿Quién hace los libros y las apps?</summary><p>Pierre, controlador en el SDP de Barajas (Servicio de Dirección de Plataforma). ATCO Academy y Policía Academy son plataformas independientes, sin relación con ENAIRE ni con la Dirección General de la Policía.</p></details>
+      <p class="upd">Actualizado: 15 de diciembre de 2026</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <p><a href="/">El método</a> · <a href="/books/">La biblioteca</a> · <a href="/books/aptitude-tests.html">Libros de psicotécnicos</a> · <a href="/privacy.html">Privacidad</a></p>
+    <p>¿Preparas una oposición? Controlador aéreo: <a href="https://www.atco.academy" rel="noopener">atco.academy</a> · Policía Nacional: <a href="https://policia.academy" rel="noopener">policia.academy</a></p>
+  </footer>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('quiz'); if(!box) return;
+  var qs=[].slice.call(box.querySelectorAll('.q')), bar=document.getElementById('qbar'), res=document.getElementById('qres');
+  var FAMS={"num": "Series numéricas", "let": "Series de letras", "ana": "Analogías", "log": "Razonamiento lógico", "fig": "Figuras"}, TIPS={"num": "escribe las diferencias debajo de la serie antes de calcular nada.", "let": "escribe la posición de cada letra (A = 1, B = 2…) y cuenta la Ñ.", "ana": "di la relación de la primera pareja en una frase antes de mirar las opciones.", "log": "dibuja: una línea para ordenar, círculos para los silogismos.", "fig": "sigue un solo elemento cada vez y separa la regla de las filas de la de las columnas."}, got=[];
+  box.classList.add('js'); bar.hidden=false;
+  qs.forEach(function(){ bar.appendChild(document.createElement('i')); });
+  var ticks=bar.children;
+  qs.forEach(function(q,idx){
+    var d=q.querySelector('details.sol'), fb=document.createElement('div');
+    fb.className='fb'; fb.hidden=true; fb.setAttribute('aria-live','polite');
+    var exp=d.querySelector('.exp').innerHTML; d.parentNode.removeChild(d); q.appendChild(fb);
+    var nx=document.createElement('button'); nx.type='button'; nx.className='btn next'; nx.hidden=true;
+    nx.textContent= idx<qs.length-1 ? 'Siguiente →' : 'Ver mi resultado →'; q.appendChild(nx);
+    var opts=[].slice.call(q.querySelectorAll('.opt'));
+    opts.forEach(function(b){ b.addEventListener('click',function(){
+      if(q.getAttribute('data-done')) return; q.setAttribute('data-done','1');
+      var k=+q.getAttribute('data-key'), i=+b.getAttribute('data-i'), ok=i===k;
+      got[idx]=ok; opts[k].classList.add('ok'); if(!ok) b.classList.add('ko');
+      opts.forEach(function(o){ o.setAttribute('aria-disabled','true'); });
+      fb.innerHTML='<span class="v '+(ok?'ok':'ko')+'">'+(ok?'Correcto':'Fallo')+'</span>'+exp;
+      fb.hidden=false; nx.hidden=false; ticks[idx].className=ok?'ok':'ko';
+    }); });
+    nx.addEventListener('click',function(){ show(idx+1); });
+  });
+  function show(i){
+    qs.forEach(function(q,j){ q.hidden= j!==i; });
+    if(i<qs.length){ ticks[i].className=ticks[i].className||'now'; }
+    else results();
+    var top=box.parentNode.getBoundingClientRect().top; if(top<0) box.parentNode.scrollIntoView({behavior:'smooth'});
+  }
+  function results(){
+    var tot=0, by={}, order=[];
+    qs.forEach(function(q,j){ var f=q.getAttribute('data-fam'); if(!by[f]){ by[f]=[0,0]; order.push(f); } by[f][1]++; if(got[j]){ by[f][0]++; tot++; } });
+    var worst=null; order.forEach(function(f){ if(by[f][0]<by[f][1] && (worst===null || by[f][0]/by[f][1] < by[worst][0]/by[worst][1])) worst=f; });
+    var h='<p class="eyebrow">Tu resultado</p><h3>'+tot+' de '+qs.length+'</h3>';
+    order.forEach(function(f){ h+='<div class="fam"><span>'+FAMS[f]+'</span><span class="n">'+by[f][0]+'/'+by[f][1]+'</span><span class="bar"><i style="width:'+(100*by[f][0]/by[f][1])+'%"></i></span></div>'; });
+    h+= worst ? '<p><b>Empieza por: '+FAMS[worst].toLowerCase()+'.</b> La próxima vez, '+TIPS[worst]+' Es la familia que más puntos te puede dar ahora mismo.</p>'
+              : '<p><b>Ningún fallo.</b> El siguiente rival es el reloj: entrena con exámenes cronometrados.</p>';
+    h+='<div class="actions" style="margin-top:20px"><a class="btn" href="#libros">Libros por oposición →</a><a class="btn ghost" href="#apps">Apps para entrenar</a><button type="button" class="btn ghost" id="again">Repetir el test</button></div>';
+    res.innerHTML=h; res.hidden=false; box.classList.add('done');
+    document.getElementById('again').addEventListener('click',function(){ location.hash='test'; location.reload(); });
+  }
+  show(0);
+})();
+</script>
+</body>
+</html>

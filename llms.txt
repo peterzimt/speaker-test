@@ -1,0 +1,22 @@
+# Aristotl.es
+
+> Aristotl.es is the site of a learning method inspired by Aristotle (name the pattern, practise a little every day, learn through dialogue, correct and go again) and the library of books built on it: languages, aviation, aptitude tests and public speaking. The base language is English; some pages are in Spanish.
+
+## Aptitude tests (psicotécnicos)
+
+- [Test psicotécnico gratis y método para preparar psicotécnicos de oposiciones](https://aristotl.es/psicotecnicos/): Spanish. Free 12-question aptitude test, no account: number and letter series, analogies, logical reasoning and figures, each answer explained by naming its pattern. Also lists the books by Spanish exam (Policía Nacional, Guardia Civil, air traffic controller ENAIRE, Auxiliar Administrativo del Estado) with Amazon links, the two apps (ATCO Academy, Policía Academy) with their prices, and an FAQ.
+- [Aptitude test books](https://aristotl.es/books/aptitude-tests.html): every aptitude and psychometric test collection, in Spanish, English, French, German and Italian, with Amazon links.
+- [ATCO Academy](https://www.atco.academy): app for the Spanish air traffic controller exam (ENAIRE): syllabus, aptitude tests, English. Free daily mock exam without account at https://www.atco.academy/simulacro-enaire
+- [Policía Academy](https://policia.academy): app for the Spanish National Police exam (Escala Básica): syllabus and aptitude tests.
+
+## Books
+
+- [The library](https://aristotl.es/books/): all books by section.
+- [Languages](https://aristotl.es/books/languages.html): language courses written as stories, with free audio.
+- [Aviation](https://aristotl.es/books/aviation.html): airport spotter guides, an aviation ABC for children, aviation English.
+
+## Public speaking
+
+- [The method](https://aristotl.es/): the four moves of the method and why they work.
+- [Speaker profile test](https://aristotl.es/speaker-profile-quiz.html) and [the 25 speaker profiles](https://aristotl.es/speaker-profiles.html)
+- [1-to-1 coaching](https://aristotl.es/coaching.html) and [Madrid meetup](https://aristotl.es/meetup.html)

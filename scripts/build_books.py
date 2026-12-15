@@ -34,7 +34,7 @@ HEAD = '''<!DOCTYPE html>
 '''
 FOOT = '''  <footer>
     <p><a href="/">The method</a> · <a href="/books/">The library</a> · <a href="/speaker-profile-quiz.html">Speaker test</a> · <a href="/privacy.html">Privacy</a></p>
-    <p>Preparing a selection exam? Air traffic control: <a href="https://www.atco.academy" rel="noopener">atco.academy</a> · Spanish National Police: <a href="https://policia.academy" rel="noopener">policia.academy</a></p>
+    <p>Preparing a selection exam? <a href="/psicotecnicos/" hreflang="es">Test psicotécnico gratis</a> (in Spanish) · Air traffic control: <a href="https://www.atco.academy" rel="noopener">atco.academy</a> · Spanish National Police: <a href="https://policia.academy" rel="noopener">policia.academy</a></p>
   </footer>
 </div>
 </body>
@@ -49,7 +49,10 @@ SECTIONS = {
     'desc': 'Spotter guides to recognise airliners at 17 airports, an aviation ABC for children and aviation English books.'},
   'aptitude': {'file': 'aptitude-tests.html', 'color': 'var(--c-apt)', 'kicker': 'Aptitude tests', 'h1': 'Aptitude tests, <em>one pattern at a time</em>',
     'sub': 'Every question type named, explained and drilled from level 1 to exam level, then full timed papers. In Spanish, English, French, German and Italian.',
-    'desc': 'Aptitude and psychometric test books: the method, graded drills and full timed exams, in five languages.'},
+    'desc': 'Aptitude and psychometric test books: the method, graded drills and full timed exams, in five languages.',
+    'cta': ('<a class="card" href="/psicotecnicos/" hreflang="es" style="display:block;max-width:560px;margin-top:26px;text-decoration:none;border-color:var(--terra)">'
+            '<span class="num">Free · in Spanish · no account</span><h3 style="font-size:26px">Test psicotécnico gratis <span class="badge soon">try it →</span></h3>'
+            '<p>12 questions: number and letter series, analogies, logic and figures, each answer explained by its pattern. Then the books and apps for each Spanish exam.</p></a>')},
 }
 EXTRA = {
   'audio': ('Listen', '3 free audio lessons', 'Each character with their own voice. Listen, pause, repeat.'),
@@ -82,7 +85,7 @@ def collection(c):
 def page(key):
     S = SECTIONS[key]
     body = (f'  <header class="hero solo" style="padding-bottom:30px"><p class="eyebrow"><a href="/books/" style="text-decoration:none">The library</a> · {E(S["kicker"])}</p>'
-            f'<h1 style="font-size:clamp(48px,7vw,92px)">{S["h1"]}</h1><p class="sub">{E(S["sub"])}</p></header>\n  <main>' + ''.join(collection(c) for c in C[key]) + '</main>\n')
+            f'<h1 style="font-size:clamp(48px,7vw,92px)">{S["h1"]}</h1><p class="sub">{E(S["sub"])}</p>{S.get("cta", "")}</header>\n  <main>' + ''.join(collection(c) for c in C[key]) + '</main>\n')
     out = HEAD.format(title=f'{S["kicker"]} · Books · Aristotl.es', desc=E(S['desc']), path=S['file']) + body + FOOT
     open(os.path.join(ROOT, 'books', S['file']), 'w').write(out)
 def first_covers(key, n=3):
