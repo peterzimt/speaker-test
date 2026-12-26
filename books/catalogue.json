@@ -65,7 +65,8 @@
    "store": "",
    "blurb": "How to tell an A320 from a 737 at a glance: engines, wings, tail and nose, then the airlines and the best spotting places of each airport.",
    "extras": [
-    "game"
+    "game",
+    "tails"
    ],
    "books": [
     {
@@ -206,7 +207,8 @@
      "cover": "spotter-atl.jpg"
     }
    ],
-   "game_page": "/books/aviation/game/en/"
+   "game_page": "/books/aviation/game/en/",
+   "tails_page": "/books/aviation/tails/en/"
   },
   {
    "name": "Alfa, Bravo, Décollage !",
