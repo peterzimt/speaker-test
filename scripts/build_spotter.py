@@ -69,6 +69,11 @@ def write(path, s):
     os.makedirs(os.path.dirname(path), exist_ok=True); open(path, 'w').write(s)
 # pestañas de la página de lectores: carga el juego, marca la pestaña y cambia el título
 VER = '''<script>function ver(a){document.getElementById('g').src=a.getAttribute('href');document.querySelector('h1').textContent=a.textContent;a.parentNode.querySelectorAll('a').forEach(function(x){x.classList.toggle('ghost',x!==a)});return false}</script>'''
+def solo_gratis(f, zona):
+    """El juego gratis no puede llevar dentro compañías de otras zonas: si las lleva, no se publica."""
+    h = open(f).read(); tails = json.JSONDecoder().raw_decode(h, h.index('const TAILS=') + len('const TAILS='))[0]
+    mal = [t['n'] for t in tails if t['g'] != [zona]]
+    if mal or len(tails) < 10: raise SystemExit(f'{f}: el juego gratis lleva compañías de pago o le faltan: {mal[:5]} ({len(tails)})')
 def otro(l, base, title): return f'<p style="margin:14px 0 0">{E(TAILS[l]["other"])} <a href="/books/aviation/{base}/{l}/" style="color:var(--terra)">{E(title)}</a></p>'
 for l, t in T.items():
     # 1) público
@@ -82,6 +87,7 @@ for l, t in T.items():
     write(os.path.join(d, 'index.html'), HEAD.format(lang=l, title=E(t['title']), desc=E(t['sub']), robots='') + body + FOOT)
     # 1 bis) público: el juego de las colas
     c = TAILS[l]; dc = os.path.join(ROOT, 'books', 'aviation', 'tails', l)
+    solo_gratis(os.path.join(GAMES, l, 'tail-free.html'), 'as' if l == 'ja' else 'eu')
     os.makedirs(dc, exist_ok=True); shutil.copy2(os.path.join(GAMES, l, 'tail-free.html'), os.path.join(dc, 'tail-free.html'))
     bodyc = (f'<header class="hero solo" style="padding:30px 0 6px"><p class="eyebrow">Aristotl.es · spotters</p><h1 style="font-size:clamp(40px,6vw,72px)">{E(c["title"])}</h1><p class="sub">{E(c["sub"])}</p>{langs(l, "/books/aviation/tails")}</header>'
              f'<iframe class="game" src="tail-free.html" title="{E(c["title"])}" loading="lazy"></iframe>{otro(l, "game", t["title"])}'
